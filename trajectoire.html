@@ -360,6 +360,17 @@
         `;
       }
 
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = el("tab-" + btn.dataset.tab);
+          if (target) target.classList.add("active");
+          render();
+        });
+      });
+
       ["rngAge", "rngRet", "rngBrut", "rngP3", "rngPast", "rngCurPen", "selP2", "selSucc", "selEnf", "chkDiv", "chkShockHealth", "chkShockMacro"].forEach((id) => {
         el(id).addEventListener("input", render);
         el(id).addEventListener("change", render);
