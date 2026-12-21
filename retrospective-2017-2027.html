@@ -3,25 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rétrospective 2017–2027 — Infographie interactive | Résurgence de la France</title>
-  <meta name="description" content="Infographie interactive autonome de l'ensemble GitHub Pages (Résurgence de la France) comparant la décennie 2017–2027 sur 7 courbes synchronisées avec activation/annulation des chocs et test du picorage partisan." />
+  <title>Rétrospective 2017–2027 — Et si la Réforme avait été appliquée dès 2017 ?</title>
+  <meta name="description" content="Infographie interactive autonome comparant la décennie 2017–2027 (Statu quo vs Modèle de Réforme 2028) sur 7 courbes : dette, pouvoir d'achat, réindustrialisation, chômage, intérêts, FSC/FSRE et électricité." />
   <style>
     :root {
-      --navy: #0f2942; --navy-2: #163a5f; --navy-soft: #eef3f8;
-      --gold: #c9a227; --gold-soft: #fbf6e3;
-      --emerald: #047857; --emerald-bright: #10b981; --emerald-soft: #ecfdf5;
-      --red: #b91c1c; --red-soft: #fef2f2; --amber: #b45309; --amber-soft: #fffbeb;
-      --slate-900: #0f172a; --slate-700: #334155; --slate-600: #475569; --slate-500: #64748b;
-      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --bg: #f6f7f9; --card: #ffffff;
-      --radius: 14px; --radius-sm: 10px;
-      --shadow: 0 1px 3px rgba(15,41,66,0.06), 0 8px 24px rgba(15,41,66,0.04);
+      --navy: #0f2942;
+      --navy-2: #163a5f;
+      --navy-soft: #eef3f8;
+      --gold: #c9a227;
+      --gold-soft: #fbf6e3;
+      --gold-dark: #977713;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --blue: #1d4ed8;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 41, 66, 0.06), 0 8px 24px rgba(15, 41, 66, 0.04);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--slate-900); line-height: 1.5; }
 
-    .topnav { background: #091c2e; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 18px; overflow-x: auto; }
+    .topnav { background: #091c2e; padding: 8px 18px; overflow-x: auto; }
     .topnav-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 6px; white-space: nowrap; font-size: 0.77rem; }
     .topnav a { color: #cbd5e1; text-decoration: none; padding: 5px 10px; border-radius: 6px; }
     .topnav a:hover { background: rgba(255,255,255,0.09); color: #fff; }
@@ -38,18 +57,23 @@
       padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
     }
     .hero h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
-    .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 0.92rem; max-width: 780px; }
+    .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 0.92rem; max-width: 760px; }
     .disclaimer-pill {
-      background: rgba(251,246,227,0.14); border: 1px solid rgba(201,162,39,0.55);
+      background: rgba(251, 246, 227, 0.14); border: 1px solid rgba(201, 162, 39, 0.55);
       color: #f6df89; font-size: 0.78rem; font-weight: 700; padding: 8px 14px; border-radius: 999px;
     }
 
     .container { max-width: 1280px; margin: 0 auto; padding: 20px 18px 56px; }
-    .card { background: var(--card); border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--slate-200); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
     .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .card-title { margin: 0; font-size: 1rem; font-weight: 800; color: var(--navy); }
     .card-sub { font-size: 0.8rem; color: var(--slate-500); }
 
+    /* Controls bar */
     .controls-grid { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 1020px) { .controls-grid { grid-template-columns: 1fr; } }
 
@@ -57,9 +81,11 @@
     .btn {
       border: 1px solid var(--slate-200); background: var(--slate-100); color: var(--slate-700);
       font-weight: 700; font-size: 0.82rem; padding: 8px 12px; border-radius: 9px; cursor: pointer;
+      transition: all 0.15s ease;
     }
     .btn:hover { border-color: var(--navy); background: var(--navy-soft); color: var(--navy); }
     .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
     .btn.active-mode { background: var(--emerald); color: #fff; border-color: var(--emerald); }
     .btn.warn-mode { background: var(--amber); color: #fff; border-color: var(--amber); }
 
@@ -67,10 +93,10 @@
     .shock-btn {
       border: 1px solid #cbd5e1; background: #fff; color: var(--slate-700);
       font-size: 0.8rem; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
     }
     .shock-btn.on { background: var(--navy-soft); border-color: var(--navy); color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
-    .shock-btn.off { background: var(--red-soft); border-color: #fecaca; color: var(--red); opacity: 0.88; }
+    .shock-btn.off { background: var(--red-soft); border-color: #fecaca; color: var(--red); opacity: 0.85; }
     .dot-status { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); display: inline-block; }
     .shock-btn.off .dot-status { background: var(--red); }
 
@@ -79,10 +105,14 @@
     .year-top span.mono { font-family: var(--mono); background: var(--gold-soft); border: 1px solid #ead58c; padding: 2px 9px; border-radius: 6px; color: #7c5e08; }
     input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
 
+    /* KPI Strip */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 1040px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi { background: #fff; border: 1px solid var(--slate-200); border-top: 4px solid var(--navy); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+    .kpi {
+      background: #fff; border: 1px solid var(--slate-200); border-top: 4px solid var(--navy);
+      border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+    }
     .kpi.emerald { border-top-color: var(--emerald-bright); }
     .kpi.gold { border-top-color: var(--gold); }
     .kpi.red { border-top-color: var(--red); }
@@ -92,10 +122,15 @@
     .kpi.gold .val { color: #7c5e08; }
     .kpi .sub { font-size: 0.76rem; color: var(--slate-600); margin-top: 4px; }
 
+    /* Charts Grids */
     .charts-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
     .charts-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
     @media (max-width: 980px) { .charts-4, .charts-3 { grid-template-columns: 1fr; } }
-    .chart-card { background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+
+    .chart-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow);
+    }
     .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
     .chart-title { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin: 0; }
     .chart-gap { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); }
@@ -105,20 +140,28 @@
     .svg-wrap { background: #fafbfd; border: 1px solid var(--slate-200); border-radius: 10px; padding: 6px; }
     svg { width: 100%; height: auto; display: block; }
 
-    .callout { background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber); border-radius: var(--radius-sm); padding: 13px 16px; font-size: 0.84rem; color: #78350f; }
+    /* Summary & lucidity boxes */
+    .callout {
+      background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm); padding: 13px 16px; font-size: 0.84rem; color: #78350f;
+    }
+    .callout.navy { background: var(--navy-soft); border-color: #cbd9e8; border-left-color: var(--navy); color: var(--slate-700); }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--slate-200); text-align: left; }
     th { background: var(--navy); color: #fff; font-size: 0.75rem; }
     td.num, th.num { text-align: right; font-family: var(--mono); }
     .pos { color: var(--emerald); font-weight: 700; }
 
-    footer { max-width: 1280px; margin: 0 auto; padding: 16px 20px 36px; border-top: 1px solid var(--slate-200); font-size: 0.78rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer {
+      max-width: 1280px; margin: 0 auto; padding: 16px 20px 36px; border-top: 1px solid var(--slate-200);
+      font-size: 0.78rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
   </style>
 </head>
 <body>
   <nav class="topnav" aria-label="Navigation des simulateurs">
     <div class="topnav-inner">
-      <a href="index.html">Accueil</a>
       <a href="crash-test-bulletin-paie-2028.html">1. Paie</a>
       <a href="caddie.html">2. Caddie</a>
       <a href="droits-sociaux.html">3. Droits sociaux</a>
@@ -134,22 +177,23 @@
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <span class="hero-badge">Résurgence de la France • Rétrospective 2017–2027</span>
+        <span class="hero-badge">Rétrospective contrefactuelle • 7 courbes synchronisées</span>
         <h1>Et si la Réforme avait été appliquée dès 2017 ?</h1>
-        <p>Infographie interactive alignée sur le manuscrit (Partie II, Section 9.6) : 7 courbes synchronisées, lecture animée 2017 → 2027, activation/annulation des chocs et test du « picorage partisan ».</p>
+        <p>Simulation interactive sur la décennie 2017–2027 : comparez le bilan réel (statu quo) au modèle d’assemblage intégral (mandat référendaire borné), avec activation/annulation des chocs et test du « picorage partisan ».</p>
       </div>
       <div class="disclaimer-pill">⚠️ Simulation rétrospective (pas une observation historique)</div>
     </div>
   </header>
 
   <main class="container">
+    <!-- Controls -->
     <div class="card">
       <div class="controls-grid">
         <div>
           <div class="card-title" style="margin-bottom:8px;">Lecture &amp; régime d’application</div>
           <div class="btn-row">
             <button class="btn primary" id="btnPlay" type="button">▶ Lecture 2017 → 2027</button>
-            <button class="btn active-mode" id="btnModeFull" type="button">Assemblage intégral (100 %)</button>
+            <button class="btn active-mode" id="btnModeFull" type="button">Assemblée intégral (100 %)</button>
             <button class="btn" id="btnModePicorage" type="button">Picorage partisan</button>
           </div>
           <div class="card-sub" style="margin-top:6px;" id="modeDesc">Cadre étanche + mandat référendaire 18–24 mois sans dénaturation.</div>
@@ -177,6 +221,7 @@
       </div>
     </div>
 
+    <!-- KPIs at selected year -->
     <div class="kpi-grid">
       <div class="kpi red">
         <div class="lbl">Dette publique (année active)</div>
@@ -200,6 +245,7 @@
       </div>
     </div>
 
+    <!-- 4 Main Curves -->
     <div class="charts-4">
       <div class="chart-card">
         <div class="chart-head"><h2 class="chart-title">1. Dette publique (Md€)</h2><span class="chart-gap" id="gapDebt">—</span></div>
@@ -238,6 +284,7 @@
       </div>
     </div>
 
+    <!-- 3 Complementary Curves -->
     <div class="charts-3">
       <div class="chart-card">
         <div class="chart-head"><h2 class="chart-title">5. Charge d’intérêts annuelle (Md€)</h2><span class="chart-gap" id="gapInt">—</span></div>
@@ -267,6 +314,7 @@
       </div>
     </div>
 
+    <!-- Synthesis Table + Lucidity Note -->
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">Bilan comparatif 2017 → 2027 (7 indicateurs)</h2>
@@ -275,7 +323,12 @@
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th>Indicateur</th><th class="num">Statu quo</th><th class="num">Modèle actif</th><th class="num">Écart</th></tr>
+            <tr>
+              <th>Indicateur</th>
+              <th class="num">Statu quo</th>
+              <th class="num">Modèle actif</th>
+              <th class="num">Écart</th>
+            </tr>
           </thead>
           <tbody id="cmpBody"></tbody>
         </table>
@@ -283,19 +336,22 @@
     </div>
 
     <div class="callout">
-      <strong>Lucidité &amp; condition politique (Section 9.6) :</strong> Refuser les confinements généralisés lors d’une crise sanitaire implique d’assumer pleinement le risque hospitalier et la responsabilité individuelle. De même, l’écart de dette évitée suppose l’absence de « picorage partisan » et la préservation des blocs étanches (5 blocs, flux 1,00 %, CACSF universelle ≥ 65 % VA éco-sociale, verrou référendaire à 55 %).
+      <strong>Lucidité &amp; condition politique (Section 9.6) :</strong> Refuser les confinements généralisés lors d’une crise sanitaire implique d’assumer pleinement le risque hospitalier et la responsabilité individuelle. De même, l’écart de ~1 000 Md€ de dette évitée suppose l’absence de « picorage partisan » (si vous activez ce mode ci-dessus, l’effet ciseaux se dégrade nettement).
     </div>
   </main>
 
   <footer>
-    <span>Résurgence de la France — Infographie interactive autonome (prête pour GitHub Pages).</span>
+    <span>Rétrospective 2017–2027 — Fichier HTML autonome sans dépendance externe (prêt pour GitHub Pages).</span>
     <span>Références : Partie II, Section 9.6 • 7 courbes synchronisées.</span>
+    <span> • <a href="https://VOTRE-LIEN-MARCHAND.fr" target="_blank" rel="noopener noreferrer" style="color:#0f2942;font-weight:700;text-decoration:none;">Lire l’ouvrage : Les sales mômes de la République →</a></span>
   </footer>
 
   <script>
     (function () {
       "use strict";
       const YEARS = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027];
+
+      // Base series (status quo vs reform)
       const BASE = {
         debtSq:   [2200, 2280, 2380, 2650, 2830, 2970, 3120, 3280, 3430, 3565, 3640],
         debtMod:  [2200, 2225, 2245, 2410, 2450, 2465, 2475, 2490, 2505, 2510, 2515],
@@ -312,11 +368,26 @@
         elecMod:  [42,   48,   48,   48,   50,   52,   50,   50,   50,   50,   50],
         jobsMod:  [0,    15,   35,   45,   75,   110,  145,  175,  195,  210,  220],
       };
-      const state = { year: 2027, mode: "full", shockCovid: true, shockEnergy: true, shockRates: true, playing: false, timer: null };
+
+      const state = {
+        year: 2027,
+        mode: "full", // "full" | "picorage"
+        shockCovid: true,
+        shockEnergy: true,
+        shockRates: true,
+        playing: false,
+        timer: null,
+      };
+
       const el = (id) => document.getElementById(id);
 
       function getSeries() {
         const pic = state.mode === "picorage" ? 0.55 : 1.0;
+        const covidAdj = state.shockCovid ? 0 : -190;
+        const energyAdj = state.shockEnergy ? 0 : -90;
+        const ratesAdj = state.shockRates ? 0 : -120;
+        const debtReductionShocks = (covidAdj + energyAdj + ratesAdj);
+
         const debtSq = BASE.debtSq.map((v, i) => i >= 3 ? Math.max(2150, v + (i >= 3 && !state.shockCovid ? -220 : 0) + (i >= 5 && !state.shockEnergy ? -110 : 0) + (i >= 6 && !state.shockRates ? -140 : 0)) : v);
         const debtMod = BASE.debtMod.map((v, i) => {
           if (i === 0) return v;
@@ -325,6 +396,7 @@
           const shockMod = (i >= 3 && !state.shockCovid ? -90 : 0) + (i >= 5 && !state.shockEnergy ? -50 : 0);
           return Math.round(sqVal + baseDiff * pic + shockMod * 0.4);
         });
+
         const paMod = BASE.paMod.map((v, i) => +(BASE.paSq[i] + (v - BASE.paSq[i]) * pic + (i >= 5 && !state.shockEnergy ? 1.8 : 0)).toFixed(1));
         const indMod = BASE.indMod.map((v, i) => +(BASE.indSq[i] + (v - BASE.indSq[i]) * pic).toFixed(1));
         const unempMod = BASE.unempMod.map((v, i) => +(BASE.unempSq[i] - (BASE.unempSq[i] - v) * pic + (i >= 3 && state.shockCovid ? 0.3 : 0)).toFixed(1));
@@ -334,6 +406,7 @@
         const elecSq = BASE.elecSq.map((v, i) => (i >= 4 && i <= 6 && !state.shockEnergy) ? 62 : v);
         const elecMod = BASE.elecMod.map((v, i) => (i >= 5 && state.mode === "picorage") ? v + 22 : v);
         const jobsMod = BASE.jobsMod.map((v) => Math.round(v * pic));
+
         return { debtSq, debtMod, paSq: BASE.paSq, paMod, indSq: BASE.indSq, indMod, unempSq: BASE.unempSq, unempMod, intSq, intMod, fscMod, elecSq, elecMod, jobsMod };
       }
 
@@ -343,6 +416,7 @@
         const xAt = (i) => padL + (iw * i) / (YEARS.length - 1);
         const yAt = (v) => padT + ih - ((v - yMin) / Math.max(1, yMax - yMin)) * ih;
         const pts = (arr) => arr.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+
         let grid = "";
         for (let g = 0; g <= 3; g++) {
           const val = yMin + ((yMax - yMin) * g) / 3;
@@ -356,7 +430,11 @@
         const p2 = `<polyline fill="none" stroke="${color2}" stroke-width="2.8" points="${pts(s2)}" />`;
         const c1 = `<circle cx="${axX}" cy="${yAt(s1[activeIdx])}" r="4" fill="${color1}" />`;
         const c2 = `<circle cx="${axX}" cy="${yAt(s2[activeIdx])}" r="4.5" fill="${color2}" stroke="#fff" stroke-width="1.2" />`;
-        const ticks = YEARS.filter((_, i) => i % 2 === 0).map((y) => `<text x="${xAt(YEARS.indexOf(y))}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${y}</text>`).join("");
+        const ticks = YEARS.filter((_, i) => i % 2 === 0).map((y) => {
+          const idx = YEARS.indexOf(y);
+          return `<text x="${xAt(idx)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${y}</text>`;
+        }).join("");
+
         el(containerId).innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${vLine}${p1}${p2}${c1}${c2}${ticks}</svg>`;
       }
 
@@ -364,24 +442,37 @@
         const idx = YEARS.indexOf(state.year);
         const S = getSeries();
         el("lblYear").textContent = state.year;
-        const syncShock = (id, on) => { const b = el(id); b.classList.toggle("on", on); b.classList.toggle("off", !on); };
+
+        // Shock button styles
+        const syncShock = (id, on) => {
+          const b = el(id);
+          b.classList.toggle("on", on);
+          b.classList.toggle("off", !on);
+        };
         syncShock("btnShockCovid", state.shockCovid);
         syncShock("btnShockEnergy", state.shockEnergy);
         syncShock("btnShockRates", state.shockRates);
+
         el("btnModeFull").classList.toggle("active-mode", state.mode === "full");
         el("btnModePicorage").classList.toggle("warn-mode", state.mode === "picorage");
-        el("modeDesc").textContent = state.mode === "full" ? "Cadre étanche + mandat référendaire 18–24 mois sans dénaturation." : "Mode dégradé : mesures populaires conservées sans blocs étanches ni verrou de dette.";
+        el("modeDesc").textContent = state.mode === "full"
+          ? "Cadre étanche + mandat référendaire 18–24 mois sans dénaturation."
+          : "Mode dégradé : mesures populaires conservées sans blocs étanches ni verrou de dette.";
 
+        // KPIs
         const dDiff = S.debtMod[idx] - S.debtSq[idx];
         el("kpiDebtMod").textContent = S.debtMod[idx].toLocaleString("fr-FR") + " Md€";
         el("kpiDebtSq").textContent = `Statu quo : ${S.debtSq[idx].toLocaleString("fr-FR")} Md€ (${dDiff <= 0 ? dDiff : "+" + dDiff} Md€)`;
+
         const paDiff = (S.paMod[idx] - S.paSq[idx]).toFixed(1);
         el("kpiPaMod").textContent = S.paMod[idx].toFixed(1).replace(".", ",");
         el("kpiPaSq").textContent = `Statu quo : ${S.paSq[idx].toFixed(1).replace(".", ",")} (${paDiff >= 0 ? "+" : ""}${paDiff} pts)`;
+
         el("kpiFsc").textContent = S.fscMod[idx] + " Md€";
         el("kpiJobs").textContent = "+" + S.jobsMod[idx].toLocaleString("fr-FR");
         el("kpiUnemp").textContent = `Chômage : ${S.unempMod[idx].toFixed(1)}% vs ${S.unempSq[idx].toFixed(1)}%`;
 
+        // Gaps
         el("gapDebt").textContent = `${dDiff} Md€`;
         el("gapPa").textContent = `+${paDiff} pts`;
         el("gapInd").textContent = `+${(S.indMod[idx] - S.indSq[idx]).toFixed(1)} pts`;
@@ -390,6 +481,7 @@
         el("gapFsc").textContent = `+${S.fscMod[idx]} Md€`;
         el("gapElec").textContent = `${S.elecMod[idx] - S.elecSq[idx]} €`;
 
+        // 7 Charts
         drawChart("svgDebt", S.debtSq, S.debtMod, "#dc2626", "#047857", "", 2000, 3800, idx);
         drawChart("svgPa", S.paSq, S.paMod, "#64748b", "#0f2942", "", 98, 126, idx);
         drawChart("svgInd", S.indSq, S.indMod, "#64748b", "#10b981", "%", 8.5, 15.5, idx);
@@ -398,6 +490,7 @@
         drawChart("svgFsc", YEARS.map(() => 0), S.fscMod, "#94a3b8", "#c9a227", "", 0, 380, idx);
         drawChart("svgElec", S.elecSq, S.elecMod, "#dc2626", "#10b981", "", 30, 300, idx);
 
+        // Table
         el("cmpBody").innerHTML = `
           <tr><td>Dette publique (Md€)</td><td class="num">${S.debtSq[idx].toLocaleString("fr-FR")}</td><td class="num">${S.debtMod[idx].toLocaleString("fr-FR")}</td><td class="num pos">${dDiff} Md€</td></tr>
           <tr><td>Pouvoir d’achat médian (indice 2017=100)</td><td class="num">${S.paSq[idx].toFixed(1)}</td><td class="num">${S.paMod[idx].toFixed(1)}</td><td class="num pos">+${paDiff} pts</td></tr>
@@ -415,15 +508,27 @@
       el("btnShockCovid").addEventListener("click", () => { state.shockCovid = !state.shockCovid; render(); });
       el("btnShockEnergy").addEventListener("click", () => { state.shockEnergy = !state.shockEnergy; render(); });
       el("btnShockRates").addEventListener("click", () => { state.shockRates = !state.shockRates; render(); });
-      el("btnResetShocks").addEventListener("click", () => { state.shockCovid = true; state.shockEnergy = true; state.shockRates = true; state.mode = "full"; state.year = 2027; el("rngYear").value = 2027; render(); });
+      el("btnResetShocks").addEventListener("click", () => {
+        state.shockCovid = true; state.shockEnergy = true; state.shockRates = true;
+        state.mode = "full"; state.year = 2027; el("rngYear").value = 2027; render();
+      });
+
       el("btnPlay").addEventListener("click", () => {
-        if (state.playing) { clearInterval(state.timer); state.playing = false; el("btnPlay").textContent = "▶ Lecture 2017 → 2027"; return; }
-        state.playing = true; el("btnPlay").textContent = "⏸ Pause"; state.year = 2017; el("rngYear").value = 2017; render();
+        if (state.playing) {
+          clearInterval(state.timer); state.playing = false; el("btnPlay").textContent = "▶ Lecture 2017 → 2027";
+          return;
+        }
+        state.playing = true; el("btnPlay").textContent = "⏸ Pause";
+        state.year = 2017; el("rngYear").value = 2017; render();
         state.timer = setInterval(() => {
-          if (state.year >= 2027) { clearInterval(state.timer); state.playing = false; el("btnPlay").textContent = "▶ Lecture 2017 → 2027"; return; }
+          if (state.year >= 2027) {
+            clearInterval(state.timer); state.playing = false; el("btnPlay").textContent = "▶ Lecture 2017 → 2027";
+            return;
+          }
           state.year += 1; el("rngYear").value = state.year; render();
         }, 650);
       });
+
       render();
     })();
   </script>
