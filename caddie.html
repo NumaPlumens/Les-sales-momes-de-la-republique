@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Module 02 — Le Caddie / Le Vrai Prix 2028 | Résurgence de la France</title>
-  <meta name="description" content="Simulateur interactif autonome du caddie et du vrai prix 2028 aligné sur le manuscrit Partie II : TVA modulée (0 % / 11 % / 25 %), baguette de tradition, vélo français vs import hors UE, énergie et taxe flux B2C." />
+  <meta name="description" content="Simulateur interactif autonome du caddie et du vrai prix 2028 aligné sur le manuscrit Partie II : TVA modulée (0 % / 11 % / 25 %), CACSF universelle 7 % modulée par la VA éco-sociale (≥ 65 %), baguette de tradition, vélo et taxe flux B2C." />
   <style>
     :root {
       --navy: #0f2942; --navy-2: #163a5f; --navy-soft: #eef3f8;
@@ -103,9 +103,9 @@
       <div>
         <div class="hero-badge">Module 02 • Résurgence de la France (Calibrage Manuscrit Partie II)</div>
         <h1>Le Caddie / Le Vrai Prix 2028</h1>
-        <p>TVA modulée à 3 taux (0 % produits bruts sains ≤ 7 ingrédients / 11 % énergie, BTP, transports / 25 % taux normal), CACSF / CCSV 7 % (&lt; 65 % VA éco-sociale), taxe flux B2C 1,00 % et tests témoins réels.</p>
+        <p>TVA modulée à 3 taux (0 % produits bruts sains ≤ 7 ingrédients / 11 % énergie, BTP, transports / 25 % taux normal), CACSF universelle 7 % modulée par la valeur ajoutée environnementale et sociale (seuil 65 %), et taxe flux B2C 1,00 %.</p>
       </div>
-      <div class="pill-status">TVA : 0 % / 11 % / 25 % • CACSF 7 %</div>
+      <div class="pill-status" id="heroCacsf">CACSF : universelle (seuil 65 % VA)</div>
     </div>
   </header>
 
@@ -136,8 +136,8 @@
         </div>
         <div class="grid-2" style="margin-top:6px;">
           <div class="field">
-            <div class="field-label"><span>Part de biens importés hors UE (&lt; 65 % VA éco-sociale)</span><span class="field-val" id="lblImp">35 %</span></div>
-            <input type="range" id="rngImp" min="0" max="100" step="5" value="35" />
+            <div class="field-label"><span>VA moyenne conforme normes éco-sociales (seuil 65 %)</span><span class="field-val" id="lblVa">65 %</span></div>
+            <input type="range" id="rngVa" min="0" max="100" step="5" value="65" />
           </div>
           <div class="field">
             <div class="field-label"><span>Économie mutuelle santé (panier essentiel 100 %)</span><span class="field-val" id="lblSante">45 €</span></div>
@@ -147,8 +147,11 @@
         <div class="toggle-row">
           <label><input type="checkbox" id="chkFlux" checked /> Inclure la taxe flux B2C (1,00 % au paiement)</label>
           <label><input type="checkbox" id="chkEnergyCut" checked /> Appliquer la cible énergie −25 % (découplage nucléaire + TVA 11 % sans taxe sur accises)</label>
+          <label><input type="checkbox" id="chkPlanB" /> Plan B CCSV (si invalidation juridique CACSF, même règle sur ventes B2C)</label>
         </div>
       </div>
+
+      <div class="callout" id="cacsfBanner">—</div>
 
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="kpi-card">
@@ -167,9 +170,9 @@
           <div class="kpi-sub" id="kpiSavePct">—</div>
         </div>
         <div class="kpi-card gold">
-          <div class="kpi-eyebrow">Économie annuelle estimée</div>
-          <div class="kpi-main" id="kpiSaveAn">—</div>
-          <div class="kpi-sub">Par foyer</div>
+          <div class="kpi-eyebrow">CACSF / CCSV effective</div>
+          <div class="kpi-main" id="kpiCacsf">—</div>
+          <div class="kpi-sub" id="kpiCacsfRate">Taux effectif : —</div>
         </div>
       </div>
 
@@ -206,21 +209,21 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Test témoin 2 — Le Vélo français vs Import hors UE</span></div>
+          <div class="card-title"><span>Test témoin 2 — Le Vélo français (≥ 65 % VA) vs Chaîne non conforme (&lt; 65 % VA)</span></div>
           <table>
-            <thead><tr><th>Élément de prix</th><th class="num">Vélo français</th><th class="num">Import hors UE</th></tr></thead>
+            <thead><tr><th>Élément de prix</th><th class="num">≥ 65 % VA (exonéré)</th><th class="num">0 % VA (CACSF 7 %)</th></tr></thead>
             <tbody>
               <tr><td>Prix de départ TTC actuel</td><td class="num">1 000 €</td><td class="num">1 000 €</td></tr>
               <tr><td>Base HT de référence</td><td class="num">833 €</td><td class="num">833 €</td></tr>
               <tr><td>Économies charges / CVAE-C3S / énergie</td><td class="num pos">−90 €</td><td class="num">0 €</td></tr>
-              <tr><td>CACSF 7 % (si &lt; 65 % VA éco-sociale)</td><td class="num pos">0 €</td><td class="num neg">+58 €</td></tr>
+              <tr><td>CACSF 7 % (modulée selon la VA éco-sociale)</td><td class="num pos">0 €</td><td class="num neg">+58 €</td></tr>
               <tr><td>Taxe sur les flux (5 maillons FR vs distribution)</td><td class="num neg">+21,50 €</td><td class="num neg">+16 €</td></tr>
               <tr><td>TVA taux normal 25 %</td><td class="num">+191 €</td><td class="num">+227 €</td></tr>
               <tr class="total-row"><td>Prix final TTC modèle 2028</td><td class="num pos">958 € (−4,2 %)</td><td class="num neg">1 136 € (+13,6 %)</td></tr>
             </tbody>
           </table>
           <div class="callout gold" style="margin-top:12px;margin-bottom:0;">
-            <strong>Effet ciseau : ~178 € d’écart compétitif</strong> en faveur du vélo fabriqué en France.
+            <strong>Principe universel :</strong> la CACSF ne vise pas une nationalité sur le papier, mais s’applique à toute entreprise selon la part de sa valeur ajoutée respectant les normes environnementales et sociales.
           </div>
         </div>
       </div>
@@ -229,14 +232,14 @@
     <!-- ONGLET 3 -->
     <section class="tab-panel" id="tab-rules">
       <div class="card">
-        <div class="card-title"><span>Architecture TVA, CACSF / CCSV &amp; Taxe flux (Manuscrit Partie II)</span></div>
+        <div class="card-title"><span>Architecture TVA, CACSF universelle / CCSV &amp; Taxe flux (Manuscrit Partie II)</span></div>
         <table>
           <thead><tr><th>Mécanisme</th><th>Règle vérifiée</th></tr></thead>
           <tbody>
             <tr><td><strong>TVA 0 %</strong></td><td>Produits alimentaires bruts sains (≤ 7 ingrédients, sans additif) et produits de première nécessité.</td></tr>
             <tr><td><strong>TVA 11,0 %</strong></td><td>Énergie et carburants (fin de la TVA sur les accises, −3,0 Md€/an), BTP, transports collectifs, restauration assise, livres.</td></tr>
             <tr><td><strong>TVA 25,0 %</strong></td><td>Reste des biens et services (taux normal).</td></tr>
-            <tr><td><strong>CACSF (7 %) / Plan B CCSV</strong></td><td>Contribution universelle de 7 % sur les biens mis sur le marché français ; 100 % déductible si ≥ 65 % de la valeur ajoutée respecte les normes éco-sociales FR/UE.</td></tr>
+            <tr><td><strong>CACSF universelle (7 %) / Plan B CCSV</strong></td><td>S’applique à toute entreprise (locale, européenne ou étrangère) selon sa valeur ajoutée environnementale et sociale : déductible à 100 % dès ≥ 65 % de VA conforme, dégressive en dessous (jusqu’à 7 % plein si 0 % conforme). En cas d’invalidation juridique, bascule automatique sur la CCSV (7 % sur ventes B2C).</td></tr>
             <tr><td><strong>Taxe sur les flux (1,00 %)</strong></td><td>Verrouillée à 1,00 % (0,44 % Communes, 0,45 % SSU puis 0,35 % + 0,10 % BETR dès 2038, 0,08 % Réserve État, 0,03 % Banques/PSP).</td></tr>
           </tbody>
         </table>
@@ -256,31 +259,41 @@
       const fmt0 = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
       const fmt2 = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
 
+      function cacsfRateFromVa(vaPct) {
+        if (vaPct >= 65) return 0;
+        const ratio = (65 - vaPct) / 65;
+        return 0.07 * ratio;
+      }
+
       function render() {
         const alim = +el("rngAlim").value;
         const ener = +el("rngEner").value;
         const autre = +el("rngAutre").value;
-        const impShare = +el("rngImp").value / 100;
+        const vaPct = +el("rngVa").value;
         const sante = +el("rngSante").value;
         const useFlux = el("chkFlux").checked;
         const useEnergyCut = el("chkEnergyCut").checked;
+        const planB = el("chkPlanB").checked;
 
         el("lblAlim").textContent = alim + " €";
         el("lblEner").textContent = ener + " €";
         el("lblAutre").textContent = autre + " €";
-        el("lblImp").textContent = Math.round(impShare * 100) + " %";
+        el("lblVa").textContent = vaPct + " %";
         el("lblSante").textContent = sante + " €";
 
-        // Current vs 2028 model
-        // Alimentaire brut : TVA 5.5% -> 0%
+        const rateCacsf = cacsfRateFromVa(vaPct);
+        const regimeLabel = planB ? "Plan B CCSV (B2C)" : "CACSF universelle";
+        el("heroCacsf").textContent = `${regimeLabel} : ${(rateCacsf * 100).toFixed(1).replace(".", ",")} % (VA ${vaPct} %)`;
+
+        el("cacsfBanner").innerHTML = vaPct >= 65
+          ? `<strong>Seuil éco-social atteint (${vaPct} % ≥ 65 %) :</strong> la ${regimeLabel} est neutralisée (0,0 %) sur la valeur ajoutée conforme.`
+          : `<strong>Sous le seuil de 65 % de VA éco-sociale (${vaPct} %) :</strong> la ${regimeLabel} s’applique proportionnellement à l’écart au seuil (${(rateCacsf * 100).toFixed(1).replace(".", ",")} % effectif, jusqu’à 7,0 % à 0 % de VA conforme).`;
+
         const alim28 = alim / 1.055;
-        // Énergie / BTP / Transports : cible -25% si activé (ou passage TVA 20% -> 11% sans accises)
         const ener28 = useEnergyCut ? ener * 0.75 : ener * (1.11 / 1.20);
-        // Autres biens : TVA 20% -> 25% (+4.17%) + CACSF 7% sur la part importée hors UE
         const autreHt = autre / 1.20;
-        const autreLocal = autreHt * (1 - impShare) * 1.25;
-        const autreImp = autreHt * impShare * 1.07 * 1.25;
-        const autre28 = autreLocal + autreImp;
+        const cacsfMontant = autreHt * rateCacsf;
+        const autre28 = (autreHt + cacsfMontant) * 1.25;
 
         const subAct = alim + ener + autre + sante;
         const sub28 = alim28 + ener28 + autre28;
@@ -294,12 +307,13 @@
         el("kpiFluxSub").textContent = useFlux ? `Dont taxe flux B2C (1 %) : ${fmt2(flux)}` : "Taxe flux désactivée";
         el("kpiSave").textContent = (save >= 0 ? "+" : "−") + fmt0(Math.abs(save)) + "/m";
         el("kpiSavePct").textContent = `${savePct >= 0 ? "−" : "+"}${Math.abs(savePct).toFixed(1).replace(".", ",")} % sur la facture`;
-        el("kpiSaveAn").textContent = (save >= 0 ? "+" : "−") + fmt0(Math.abs(save * 12));
+        el("kpiCacsf").textContent = fmt2(cacsfMontant * 1.25);
+        el("kpiCacsfRate").textContent = `Taux effectif : ${(rateCacsf * 100).toFixed(1).replace(".", ",")} % (HT ${fmt2(cacsfMontant)})`;
 
         el("cadBody").innerHTML = `
           <tr><td>Alimentaire brut sain (TVA 5,5 % → 0 %)</td><td class="num">${fmt2(alim)}</td><td class="num">${fmt2(alim28)}</td><td class="num pos">${fmt2(alim28 - alim)}</td></tr>
           <tr><td>Énergie, BTP, transports (TVA 11 % + cible −25 %)</td><td class="num">${fmt2(ener)}</td><td class="num">${fmt2(ener28)}</td><td class="num pos">${fmt2(ener28 - ener)}</td></tr>
-          <tr><td>Autres biens / transformés (TVA 25 % + CACSF ${Math.round(impShare*100)} % imp.)</td><td class="num">${fmt2(autre)}</td><td class="num">${fmt2(autre28)}</td><td class="num ${autre28 <= autre ? "pos" : "neg"}">${autre28 - autre >= 0 ? "+" : ""}${fmt2(autre28 - autre)}</td></tr>
+          <tr><td>Autres biens / transformés (TVA 25 % + ${regimeLabel} ${vaPct} % VA)</td><td class="num">${fmt2(autre)}</td><td class="num">${fmt2(autre28)}</td><td class="num ${autre28 <= autre ? "pos" : "neg"}">${autre28 - autre >= 0 ? "+" : ""}${fmt2(autre28 - autre)}</td></tr>
           <tr><td>Mutuelle santé panier essentiel (100 % SSU)</td><td class="num">${fmt2(sante)}</td><td class="num">0,00 €</td><td class="num pos">−${fmt2(sante)}</td></tr>
           <tr><td>Taxe sur les flux B2C (1,00 %)</td><td class="num">0,00 €</td><td class="num">${fmt2(flux)}</td><td class="num neg">+${fmt2(flux)}</td></tr>
           <tr class="total-row"><td>Total mensuel</td><td class="num">${fmt2(subAct)}</td><td class="num">${fmt2(total28)}</td><td class="num ${save >= 0 ? "pos" : "neg"}">${save >= 0 ? "−" : "+"}${fmt2(Math.abs(save))}</td></tr>
@@ -315,7 +329,7 @@
         });
       });
 
-      ["rngAlim", "rngEner", "rngAutre", "rngImp", "rngSante", "chkFlux", "chkEnergyCut"].forEach((id) => {
+      ["rngAlim", "rngEner", "rngAutre", "rngVa", "rngSante", "chkFlux", "chkEnergyCut", "chkPlanB"].forEach((id) => {
         el(id).addEventListener("input", render);
         el(id).addEventListener("change", render);
       });
