@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résurgence de la France — Architecture systémique & Simulateurs (Modèle 2028)</title>
+  <meta name="description" content="Portail d'accès aux 8 simulateurs interactifs et à la rétrospective 2017–2027 du modèle Résurgence de la France." />
+  <style>
+    :root {
+      --navy: #0f2942; --navy-2: #163a5f; --navy-soft: #eef3f8;
+      --gold: #c9a227; --gold-soft: #fbf6e3; --emerald: #047857; --emerald-soft: #ecfdf5;
+      --slate-700: #334155; --slate-500: #64748b; --slate-200: #e2e8f0; --bg: #f6f7f9; --card: #fff;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: #0f172a; line-height: 1.5; }
+    .hero { background: linear-gradient(135deg, var(--navy), #1b446e); color: #fff; border-bottom: 4px solid var(--gold); padding: 36px 20px 30px; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f6df89; background: rgba(201,162,39,0.18); border: 1px solid rgba(201,162,39,0.45); padding: 4px 10px; border-radius: 999px; }
+    h1 { margin: 10px 0 6px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: #cbd5e1; max-width: 800px; font-size: 1rem; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 56px; }
+    .notice { background: var(--gold-soft); border: 1px solid #ead58c; border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.9rem; color: #4d3904; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .tile { display: flex; flex-direction: column; justify-content: space-between; background: var(--card); border: 1px solid var(--slate-200); border-top: 4px solid var(--navy); border-radius: 14px; padding: 18px; text-decoration: none; color: inherit; box-shadow: 0 4px 16px rgba(15,41,66,0.05); transition: transform 0.15s ease, border-color 0.15s ease; }
+    .tile:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .tile.featured { border-top-color: var(--gold); background: linear-gradient(180deg, #fffdf6 0%, #fff 45%); }
+    .num { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); }
+    .tile h2 { margin: 6px 0; font-size: 1.06rem; color: var(--navy); }
+    .tile p { margin: 0 0 14px; font-size: 0.85rem; color: var(--slate-500); }
+    .cta { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); }
+    footer { max-width: 1180px; margin: 0 auto; padding: 18px; border-top: 1px solid var(--slate-200); font-size: 0.8rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">Modèle 2028 • GitHub Pages • Suite complète</span>
+      <h1>Résurgence de la France</h1>
+      <p>Architecture systémique, simulateurs interactifs et rétrospective (2017–2068) : vérifiez l’impact sur la paie, le quotidien, les droits sociaux, la retraite, l’impôt, les entreprises, les communes et la trajectoire intergénérationnelle.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="notice">
+      <strong>Règle d’assemblage intégral :</strong> cette suite forme un système interdépendant (5 blocs budgétaires étanches, verrou référendaire à 55 %, flux scripturaux verrouillés à 1,00 %). Ouvrez un module ci-dessous pour tester les paramètres en direct.
+    </div>
+    <div class="grid">
+      <a class="tile" href="crash-test-bulletin-paie-2028.html"><div><span class="num">Module 01</span><h2>Bulletin de paie</h2><p>Avant / Après réforme, primes hors brut, pouvoir d’achat réel et bonus FSC.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="caddie.html"><div><span class="num">Module 02</span><h2>Caddie / Le Vrai Prix</h2><p>TVA modulée (0 / 11 / 25 %), énergie, flux B2C et tests témoins.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="droits-sociaux.html"><div><span class="num">Module 03</span><h2>Droits sociaux</h2><p>Statuts unifiés, logement, parentalité, handicap, GIR 1–2 et filets de sécurité.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="retraite.html"><div><span class="num">Module 04</span><h2>Retraite</h2><p>43 annuités, 3 piliers, cristallisation au 1er juil. 2028 et dévolution successorale.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="impots.html"><div><span class="num">Module 05</span><h2>Impôts &amp; IFF</h2><p>IR lissé, patrimoine, IFF, taxe foncière supprimée, DMTG et trajectoire.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="entreprises.html"><div><span class="num">Module 06</span><h2>Entreprises</h2><p>Produire, entreprendre en 2028 en toute souveraineté : IS souverain, cascade B2B, énergie et R&amp;D.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="communes.html"><div><span class="num">Module 07</span><h2>Communes &amp; FNBC</h2><p>4 compartiments, clé 60/40 du Bureau Technique et verrou rural ±20 %.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="trajectoire.html"><div><span class="num">Module 08</span><h2>Trajectoire 2028–2068</h2><p>Profil quadra, 3 piliers, succession 50/50 et crash-tests.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile featured" href="retrospective-2017-2027.html"><div><span class="num">Infographie interactive</span><h2>Rétrospective 2017–2027</h2><p>7 courbes synchronisées, lecture animée et activation/annulation des chocs.</p></div><span class="cta">Ouvrir →</span></a>
+    </div>
+  </main>
+  <footer>
+    <span>Résurgence de la France — Fichiers HTML autonomes sans dépendance externe.</span>
+    <span>Déployables directement à la racine d’un dépôt GitHub Pages.</span>
+  </footer>
+</body>
+</html>

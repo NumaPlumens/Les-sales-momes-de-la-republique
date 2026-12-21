@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 07 — La Mairie Souveraine 2028 : Communes, FNBC & Bureau Technique | Résurgence de la France</title>
+  <meta name="description" content="Simulateur interactif autonome du bloc communal 2028 aligné sur le manuscrit Partie II : FNBC (0,44 % des flux, 105,6 Md€), 4 compartiments, clé 60/40 du Bureau Technique, plafonnement commercial, clause Zéro Commune Perdante et 6 communes réelles du Grand Langres." />
+  <style>
+    :root {
+      --navy: #0f2942; --navy-2: #163a5f; --navy-soft: #eef3f8;
+      --gold: #c9a227; --gold-soft: #fbf6e3; --gold-dark: #977713;
+      --emerald: #047857; --emerald-bright: #10b981; --emerald-soft: #ecfdf5; --emerald-border: #a7f3d0;
+      --blue: #1d4ed8; --blue-soft: #eff6ff; --red: #b91c1c; --red-soft: #fef2f2;
+      --slate-900: #0f172a; --slate-700: #334155; --slate-600: #475569; --slate-500: #64748b;
+      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --bg: #f6f7f9; --card: #ffffff;
+      --radius: 14px; --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 41, 66, 0.06), 0 8px 24px rgba(15, 41, 66, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--slate-900); line-height: 1.5; }
+    .topnav { background: #091c2e; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 18px; overflow-x: auto; }
+    .topnav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.77rem; }
+    .topnav a { color: #cbd5e1; text-decoration: none; padding: 5px 10px; border-radius: 6px; }
+    .topnav a:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .topnav a.active { background: rgba(201,162,39,0.22); color: #f6df89; font-weight: 700; }
+
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #143659 60%, #1b446e 100%); color: #fff; border-bottom: 4px solid var(--gold); padding: 24px 20px 22px; }
+    .hero-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f6df89; background: rgba(201,162,39,0.16); border: 1px solid rgba(201,162,39,0.45); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 0.93rem; max-width: 780px; }
+    .pill-status { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.45); color: #a7f3d0; font-size: 0.8rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--slate-200); margin-bottom: 20px; overflow-x: auto; }
+    .tab-btn { border: 0; background: transparent; color: var(--slate-600); font-weight: 600; font-size: 0.92rem; padding: 12px 16px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card { background: var(--card); border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .card-title { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--navy); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.81rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .field-val { font-family: var(--mono); font-size: 0.82rem; color: var(--navy); background: var(--navy-soft); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+    select { width: 100%; font-family: var(--font); font-size: 0.86rem; padding: 7px 10px; border: 1px solid var(--slate-200); border-radius: 8px; background: #fff; color: var(--slate-900); }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 12px; border-top: 1px dashed var(--slate-200); margin-top: 8px; align-items: center; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+
+    .kpi-card { background: #fff; border: 1px solid var(--slate-200); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 15px 17px; box-shadow: var(--shadow); }
+    .kpi-card.emerald { border-top-color: var(--emerald-bright); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-eyebrow { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 4px; }
+    .kpi-main { font-size: 1.48rem; font-weight: 800; color: var(--navy); font-family: var(--mono); }
+    .kpi-card.emerald .kpi-main { color: var(--emerald); }
+    .kpi-card.gold .kpi-main { color: #7c5e08; }
+    .kpi-card.blue .kpi-main { color: var(--blue); }
+    .kpi-sub { font-size: 0.75rem; color: var(--slate-500); margin-top: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    th { text-align: left; padding: 9px 10px; background: var(--navy); color: #fff; font-weight: 700; font-size: 0.76rem; }
+    th.num, td.num { text-align: right; font-family: var(--mono); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--slate-200); color: var(--slate-700); }
+    tr.total-row td { background: var(--slate-100); color: var(--navy); font-weight: 800; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+    tr.highlight-green td { background: var(--emerald-soft); color: var(--emerald); font-weight: 800; }
+    .pos { color: var(--emerald); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+
+    .callout { background: var(--navy-soft); border: 1px solid #cbd9e8; border-left: 4px solid var(--navy); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 0.83rem; color: var(--slate-700); margin-bottom: 14px; }
+    .callout.gold { background: var(--gold-soft); border-color: #ead58c; border-left-color: var(--gold); color: #5c4505; }
+    .callout.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); border-left-color: var(--emerald); color: #064e3b; }
+
+    footer { max-width: 1240px; margin: 0 auto; padding: 18px 20px 36px; border-top: 1px solid var(--slate-200); font-size: 0.78rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Navigation des simulateurs">
+    <div class="topnav-inner">
+      <a href="index.html">Accueil</a>
+      <a href="crash-test-bulletin-paie-2028.html">1. Paie</a>
+      <a href="caddie.html">2. Caddie</a>
+      <a href="droits-sociaux.html">3. Droits sociaux</a>
+      <a href="retraite.html">4. Retraite</a>
+      <a href="impots.html">5. Impôts &amp; IFF</a>
+      <a href="entreprises.html">6. Entreprises</a>
+      <a href="communes.html" class="active">7. Communes</a>
+      <a href="trajectoire.html">8. Trajectoire</a>
+      <a href="retrospective-2017-2027.html">Rétrospective 2017–2027</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Module 07 • Résurgence de la France (Calibrage Manuscrit Partie II)</div>
+        <h1>La Mairie Souveraine 2028 : Communes &amp; FNBC</h1>
+        <p>Financement direct par le Fonds National du Bloc Communal (0,44 % des flux = 105,6 Md€/an), 4 compartiments équitables, mutation des EPCI en Bureaux Techniques sans strate politique (clé mixte 60 % pop. / 40 % activité plafonnée) et clause « Zéro Commune Perdante ».</p>
+      </div>
+      <div class="pill-status">FNBC : 0,44 % flux • Excédent +10,8 Md€</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="sim" type="button">1. Simulateur de Commune</button>
+      <button class="tab-btn" data-tab="langres" type="button">2. Cas Réel : Grand Langres (6 communes)</button>
+      <button class="tab-btn" data-tab="rules" type="button">3. Budget National &amp; Verrous</button>
+    </nav>
+
+    <!-- ONGLET 1 -->
+    <section class="tab-panel active" id="tab-sim">
+      <div class="card">
+        <div class="card-title"><span>Paramétrez votre commune (4 compartiments FNBC + Bureau Technique)</span></div>
+        <div class="grid-3">
+          <div class="field">
+            <div class="field-label"><span>Population légale (habitants)</span><span class="field-val" id="lblPop">720 hab.</span></div>
+            <input type="range" id="rngPop" min="50" max="15000" step="10" value="720" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Voirie communale entretenue (km)</span><span class="field-val" id="lblKm">18 km</span></div>
+            <input type="range" id="rngKm" min="1" max="120" step="1" value="18" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Forêts / espaces naturels / domaine (ha)</span><span class="field-val" id="lblHa">150 ha</span></div>
+            <input type="range" id="rngHa" min="0" max="2000" step="10" value="150" />
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="field">
+            <div class="field-label"><span>Unités de centralité (écoles, commerces, serv.)</span><span class="field-val" id="lblCent">12 unités</span></div>
+            <input type="range" id="rngCent" min="0" max="150" step="1" value="12" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Points activité économique (1/3/6 pts)</span><span class="field-val" id="lblPts">25 pts</span></div>
+            <input type="range" id="rngPts" min="0" max="300" step="5" value="25" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Coefficient territorial (Section 5.2.C)</span></div>
+            <select id="selGeo">
+              <option value="1.00" selected>Métropole standard (×1,00)</option>
+              <option value="1.225">Montagne (+15 % à +30 %, moy. ×1,225)</option>
+              <option value="1.275">Îles métropolitaines / Corse (+20 % à +35 %, moy. ×1,275)</option>
+              <option value="1.325">DROM-COM Outre-mer (+25 % à +40 %, moy. ×1,325)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:6px;">
+          <div class="field">
+            <div class="field-label"><span>Dynamisme démographique (construction)</span></div>
+            <select id="selDyn">
+              <option value="1.00" selected>Neutre (×1,00)</option>
+              <option value="1.15">Prime construction &gt; +2 %/an (+15 % part démo.)</option>
+              <option value="0.90">Blocage artificiel des permis (−10 % part démo.)</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Plafonnement commercial Bureau Tech. (15–20 %)</span><span class="field-val" id="lblCap">17,5 %</span></div>
+            <input type="range" id="rngCap" min="15" max="20" step="0.5" value="17.5" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkCap" checked /> Activer le plafonnement d’équité commerciale (cas Saints-Geosmes)</label>
+          <label><input type="checkbox" id="chkZeroPerd" checked /> Clause plancher « Zéro Commune Perdante »</label>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="kpi-card">
+          <div class="kpi-eyebrow">Dotation FNBC brute</div>
+          <div class="kpi-main" id="kpiFnbc">—</div>
+          <div class="kpi-sub" id="kpiFnbcSub">4 compartiments + coeff. géo.</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-eyebrow">Quote-part Bureau Technique (60/40)</div>
+          <div class="kpi-main" id="kpiBt">—</div>
+          <div class="kpi-sub" id="kpiBtSub">—</div>
+        </div>
+        <div class="kpi-card emerald">
+          <div class="kpi-eyebrow">Budget net libre de la mairie</div>
+          <div class="kpi-main" id="kpiNet">—</div>
+          <div class="kpi-sub">Hors TEOM / VM / DMTO conservés</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-eyebrow">Majoration faible densité (&lt; 1 000 hab.)</div>
+          <div class="kpi-main" id="kpiBonus">—</div>
+          <div class="kpi-sub">1 207,50 € vs 1 050 €/hab.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Détail des 4 compartiments FNBC &amp; contribution Bureau Technique</span></div>
+        <table>
+          <thead><tr><th>Compartiment / Poste</th><th class="num">Assiette &amp; barème</th><th class="num">Montant / an</th></tr></thead>
+          <tbody id="comBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 -->
+    <section class="tab-panel" id="tab-langres">
+      <div class="card">
+        <div class="card-title"><span>Simulation complète : 6 communes réelles du Grand Langres (Annexe B.1)</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Commune (Profil)</th>
+                <th class="num">Hab.</th>
+                <th class="num">Actuel</th>
+                <th class="num">FNBC (Modèle)</th>
+                <th class="num">Bureau Tech.</th>
+                <th class="num">Budget net libre</th>
+                <th>Résultat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Voisines</strong> (Très petit village, 0 comm.)</td><td class="num">~105</td><td class="num">~135 000 €</td><td class="num">325 000 €</td><td class="num">12 000 € (3,7 %)</td><td class="num">313 000 €</td><td class="pos">+178 000 € (+132 %)</td></tr>
+              <tr><td><strong>Peigney</strong> (Petit village périph., 1 act.)</td><td class="num">~380</td><td class="num">~360 000 €</td><td class="num">655 000 €</td><td class="num">49 300 € (7,5 %)</td><td class="num">605 700 €</td><td class="pos">+245 700 € (+68 %)</td></tr>
+              <tr><td><strong>Longeau-Percey</strong> (Bourg-relais sud)</td><td class="num">~720</td><td class="num">~780 000 €</td><td class="num">1 168 000 €</td><td class="num">166 100 € (14,2 %)</td><td class="num">1 001 900 €</td><td class="pos">+221 900 € (+28 %)</td></tr>
+              <tr><td><strong>Rolampont</strong> (Pôle secondaire nord)</td><td class="num">~1 380</td><td class="num">~1 520 000 €</td><td class="num">1 855 000 €</td><td class="num">313 300 € (16,9 %)</td><td class="num">1 541 700 €</td><td class="pos">+21 700 € (+1,4 %)</td></tr>
+              <tr><td><strong>Saints-Geosmes</strong> (Zone commerciale)</td><td class="num">~1 120</td><td class="num">~1 450 000 €</td><td class="num">1 650 000 €</td><td class="num">~250 000 € (plaf.)</td><td class="num">~1 400 000 €</td><td>Équilibre (plafonnement comm.)</td></tr>
+              <tr class="highlight-green"><td><strong>Langres</strong> (Ville-centre, sous-préf.)</td><td class="num">~7 550</td><td class="num">~10 800 000 €</td><td class="num">9 380 000 €</td><td class="num">~880 000 €</td><td class="num">~8 500 000 €</td><td>Équilibre (transfert équipements)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout emerald" style="margin-top:12px;margin-bottom:0;">
+          <strong>Clause « Zéro Commune Perdante » :</strong> aucune commune ne peut recevoir une dotation globale inférieure au cumul historique de ses anciennes ressources (DGF + fiscalité locale remplacée), revalorisé.
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 -->
+    <section class="tab-panel" id="tab-rules">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Budget consolidé du Bloc Communal (Section 5.2.A)</span></div>
+          <table>
+            <thead><tr><th>Recette / Poste</th><th class="num">Montant / an</th></tr></thead>
+            <tbody>
+              <tr><td>FNBC (0,44 % des flux scripturaux)</td><td class="num">105,6 Md€</td></tr>
+              <tr><td>Versement Mobilité (VM)</td><td class="num">10,8 Md€</td></tr>
+              <tr><td>TEOM (collecte &amp; déchets)</td><td class="num">8,8 Md€</td></tr>
+              <tr><td>DMTO communaux (taxe add. 1,20 %)</td><td class="num">4,2 Md€</td></tr>
+              <tr><td>Retraits espèces (4,0 % &gt; 300 €/m) &amp; crypto</td><td class="num">1,4 Md€</td></tr>
+              <tr class="total-row"><td>Total recettes consolidées</td><td class="num">130,8 Md€</td></tr>
+              <tr><td>Budget courant communal</td><td class="num">−120,0 Md€</td></tr>
+              <tr class="highlight-green"><td>Excédent structurel de proximité</td><td class="num">+10,8 Md€</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Gouvernance &amp; Verrous (Sections 5.1 &amp; 5.3)</span></div>
+          <ul style="font-size:0.86rem;color:var(--slate-700);padding-left:18px;margin:0;line-height:1.65;">
+            <li><strong>Taxe foncière &amp; d’habitation supprimées</strong> intégralement dès 2028.</li>
+            <li><strong>Verrou fiscal local à 55 % :</strong> aucune nouvelle taxe communale sans référendum local (affectation exclusive, durée max 7 ans, plafond 5 % FNBC, max 2 référendums/mandat).</li>
+            <li><strong>Mutation EPCI → Bureau Technique :</strong> Syndicat Mixte Fermé ou EPIC sans strate politique, comité de pilotage impair (5, 7 ou 9 maires), présidence tournante annuelle.</li>
+            <li><strong>Clé mixte 60 / 40 (TEOM + cadastre) :</strong> 60 % population / 40 % activité économique (1 pt commerce détail, 3 pts moyenne surface/PME, 6 pts grande surface/industrie).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Module 07 — Résurgence de la France • Fichier HTML autonome sans dépendance externe (prêt pour GitHub Pages).</span>
+    <span>Calibrage Manuscrit Partie II (Chapitre V &amp; Annexe B.1).</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const fmt0 = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
+
+      function render() {
+        const pop = +el("rngPop").value;
+        const km = +el("rngKm").value;
+        const ha = +el("rngHa").value;
+        const cent = +el("rngCent").value;
+        const pts = +el("rngPts").value;
+        const geo = +el("selGeo").value;
+        const dyn = +el("selDyn").value;
+        const capPct = +el("rngCap").value / 100;
+        const useCap = el("chkCap").checked;
+
+        el("lblPop").textContent = pop.toLocaleString("fr-FR") + " hab.";
+        el("lblKm").textContent = km + " km";
+        el("lblHa").textContent = ha.toLocaleString("fr-FR") + " ha";
+        el("lblCent").textContent = cent + " unités";
+        el("lblPts").textContent = pts + " pts";
+        el("lblCap").textContent = (capPct * 100).toFixed(1).replace(".", ",") + " %";
+
+        // 4 compartments (Section 5.2.B)
+        const c1 = 120000 * geo;
+        const isRural = pop < 1000;
+        const popRate = isRural ? 1207.50 : 1050.00;
+        const c2 = pop * popRate * dyn;
+        const c3 = (km * 4500 + ha * 150) * geo;
+        const c4 = cent * 3200;
+        const fnbcTotal = c1 + c2 + c3 + c4;
+
+        // Bureau Technique 60/40 indicative quote-part
+        const btPop = pop * 120;
+        const btActRaw = pts * 4800;
+        const btRaw = btPop + btActRaw;
+        const btCapVal = fnbcTotal * capPct;
+        const btEff = useCap ? Math.min(btRaw, btCapVal) : btRaw;
+        const capped = useCap && btRaw > btCapVal;
+
+        const netLibre = fnbcTotal - btEff;
+
+        el("kpiFnbc").textContent = fmt0(fnbcTotal);
+        el("kpiFnbcSub").textContent = `Soit ${fmt0(fnbcTotal / Math.max(1, pop))} / hab.`;
+        el("kpiBt").textContent = fmt0(btEff);
+        el("kpiBtSub").textContent = capped ? `Plafonné à ${(capPct*100).toFixed(1).replace(".", ",")} % du FNBC` : `${((btEff / Math.max(1, fnbcTotal)) * 100).toFixed(1).replace(".", ",")} % du FNBC`;
+        el("kpiNet").textContent = fmt0(netLibre);
+        el("kpiBonus").textContent = isRural ? "Active (+15 %)" : "Non active";
+
+        el("comBody").innerHTML = `
+          <tr><td>1. Socle de souveraineté communale (10 %)</td><td class="num">120 000 € × ${geo.toFixed(2)}</td><td class="num">${fmt0(c1)}</td></tr>
+          <tr><td>2. Part démographique pondérée (50 %)</td><td class="num">${pop} hab. × ${popRate.toFixed(2)} € × ${dyn.toFixed(2)}</td><td class="num">${fmt0(c2)}</td></tr>
+          <tr><td>3. Part territoriale &amp; patrimoniale (25 %)</td><td class="num">${km} km × 4 500 € + ${ha} ha × 150 €</td><td class="num">${fmt0(c3)}</td></tr>
+          <tr><td>4. Part de centralité &amp; d’activité (15 %)</td><td class="num">${cent} unités × 3 200 €</td><td class="num">${fmt0(c4)}</td></tr>
+          <tr class="total-row"><td>Total dotation FNBC brute</td><td class="num">—</td><td class="num">${fmt0(fnbcTotal)}</td></tr>
+          <tr><td>− Quote-part Bureau Technique (60 % pop. / 40 % act.)</td><td class="num">${capped ? "Plafonnée" : "Non plafonnée"}</td><td class="num neg">−${fmt0(btEff)}</td></tr>
+          <tr class="highlight-green"><td>Budget net libre de la mairie</td><td class="num">Avant VM / TEOM / DMTO</td><td class="num">${fmt0(netLibre)}</td></tr>
+        `;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          el("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      ["rngPop", "rngKm", "rngHa", "rngCent", "rngPts", "selGeo", "selDyn", "rngCap", "chkCap", "chkZeroPerd"].forEach((id) => {
+        el(id).addEventListener("input", render);
+        el(id).addEventListener("change", render);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 08 — Trajectoire Intergénérationnelle & Patrimoine (2028–2068) | Résurgence de la France</title>
+  <meta name="description" content="Simulateur interactif autonome de la trajectoire intergénérationnelle 2028–2068 aligné sur le manuscrit Partie II : profil quadra (42 ans, 2 500 € brut, 14 ans de carrière, 1 034 € actuels avec décote, 2 enfants 10 et 13 ans), 3 piliers, succession 50/50 et crash-tests." />
+  <style>
+    :root {
+      --navy: #0f2942; --navy-2: #163a5f; --navy-soft: #eef3f8;
+      --gold: #c9a227; --gold-soft: #fbf6e3; --gold-dark: #977713;
+      --emerald: #047857; --emerald-bright: #10b981; --emerald-soft: #ecfdf5; --emerald-border: #a7f3d0;
+      --blue: #1d4ed8; --blue-soft: #eff6ff; --red: #b91c1c; --red-soft: #fef2f2;
+      --slate-900: #0f172a; --slate-700: #334155; --slate-600: #475569; --slate-500: #64748b;
+      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --bg: #f6f7f9; --card: #ffffff;
+      --radius: 14px; --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 41, 66, 0.06), 0 8px 24px rgba(15, 41, 66, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--slate-900); line-height: 1.5; }
+    .topnav { background: #091c2e; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 18px; overflow-x: auto; }
+    .topnav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.77rem; }
+    .topnav a { color: #cbd5e1; text-decoration: none; padding: 5px 10px; border-radius: 6px; }
+    .topnav a:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .topnav a.active { background: rgba(201,162,39,0.22); color: #f6df89; font-weight: 700; }
+
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, #143659 60%, #1b446e 100%); color: #fff; border-bottom: 4px solid var(--gold); padding: 24px 20px 22px; }
+    .hero-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f6df89; background: rgba(201,162,39,0.16); border: 1px solid rgba(201,162,39,0.45); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .hero h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 0.93rem; max-width: 780px; }
+    .pill-status { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.45); color: #a7f3d0; font-size: 0.8rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 18px 56px; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--slate-200); margin-bottom: 20px; overflow-x: auto; }
+    .tab-btn { border: 0; background: transparent; color: var(--slate-600); font-weight: 600; font-size: 0.92rem; padding: 12px 16px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card { background: var(--card); border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .card-title { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--navy); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.81rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .field-val { font-family: var(--mono); font-size: 0.82rem; color: var(--navy); background: var(--navy-soft); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+    select { width: 100%; font-family: var(--font); font-size: 0.86rem; padding: 7px 10px; border: 1px solid var(--slate-200); border-radius: 8px; background: #fff; color: var(--slate-900); }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 12px; border-top: 1px dashed var(--slate-200); margin-top: 8px; align-items: center; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+
+    .kpi-card { background: #fff; border: 1px solid var(--slate-200); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 15px 17px; box-shadow: var(--shadow); }
+    .kpi-card.emerald { border-top-color: var(--emerald-bright); }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-eyebrow { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 4px; }
+    .kpi-main { font-size: 1.48rem; font-weight: 800; color: var(--navy); font-family: var(--mono); }
+    .kpi-card.emerald .kpi-main { color: var(--emerald); }
+    .kpi-card.gold .kpi-main { color: #7c5e08; }
+    .kpi-card.blue .kpi-main { color: var(--blue); }
+    .kpi-sub { font-size: 0.75rem; color: var(--slate-500); margin-top: 4px; }
+
+    .svg-box { background: #fafbfd; border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    th { text-align: left; padding: 9px 10px; background: var(--navy); color: #fff; font-weight: 700; font-size: 0.76rem; }
+    th.num, td.num { text-align: right; font-family: var(--mono); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--slate-200); color: var(--slate-700); }
+    tr.total-row td { background: var(--slate-100); color: var(--navy); font-weight: 800; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+    tr.highlight-green td { background: var(--emerald-soft); color: var(--emerald); font-weight: 800; }
+    .pos { color: var(--emerald); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+
+    .callout { background: var(--navy-soft); border: 1px solid #cbd9e8; border-left: 4px solid var(--navy); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 0.83rem; color: var(--slate-700); margin-bottom: 14px; }
+    .callout.gold { background: var(--gold-soft); border-color: #ead58c; border-left-color: var(--gold); color: #5c4505; }
+    .callout.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); border-left-color: var(--emerald); color: #064e3b; }
+
+    footer { max-width: 1240px; margin: 0 auto; padding: 18px 20px 36px; border-top: 1px solid var(--slate-200); font-size: 0.78rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Navigation des simulateurs">
+    <div class="topnav-inner">
+      <a href="index.html">Accueil</a>
+      <a href="crash-test-bulletin-paie-2028.html">1. Paie</a>
+      <a href="caddie.html">2. Caddie</a>
+      <a href="droits-sociaux.html">3. Droits sociaux</a>
+      <a href="retraite.html">4. Retraite</a>
+      <a href="impots.html">5. Impôts &amp; IFF</a>
+      <a href="entreprises.html">6. Entreprises</a>
+      <a href="communes.html">7. Communes</a>
+      <a href="trajectoire.html" class="active">8. Trajectoire</a>
+      <a href="retrospective-2017-2027.html">Rétrospective 2017–2027</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Module 08 • Résurgence de la France (Calibrage Manuscrit Partie II)</div>
+        <h1>Trajectoire Intergénérationnelle &amp; Patrimoine (2028–2068)</h1>
+        <p>Profil par défaut « quadra » : 42 ans en 2028, salarié privé à 2 500 € brut, 14 ans de carrière entrecoupée (pension actuelle estimée à 1 034 € avec décote), 2 enfants (10 et 13 ans), 2e pilier 56,80 €/m, 3e pilier 150 €/trimestre, succession 50/50 et comparaison directe face à la répartition.</p>
+      </div>
+      <div class="pill-status">Bascule : 1er juil. 2028 • Horizon 2068</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="sim" type="button">1. Profil Quadra &amp; 3 Graphiques</button>
+      <button class="tab-btn" data-tab="comp" type="button">2. Répartition vs 3 Piliers</button>
+      <button class="tab-btn" data-tab="rules" type="button">3. Paramètres &amp; Crash-Tests</button>
+    </nav>
+
+    <!-- ONGLET 1 -->
+    <section class="tab-panel active" id="tab-sim">
+      <div class="card">
+        <div class="card-title"><span>Paramètres du profil &amp; arbitrages</span></div>
+        <div class="grid-4">
+          <div class="field">
+            <div class="field-label"><span>Âge en 2028</span><span class="field-val" id="lblAge">42 ans</span></div>
+            <input type="range" id="rngAge" min="25" max="60" value="42" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Âge de départ visé</span><span class="field-val" id="lblRet">65 ans</span></div>
+            <input type="range" id="rngRet" min="60" max="68" value="65" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Brut mensuel de départ</span><span class="field-val" id="lblBrut">2 500 €</span></div>
+            <input type="range" id="rngBrut" min="1800" max="7000" step="50" value="2500" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>3e pilier (€ / trimestre)</span><span class="field-val" id="lblP3">150 €</span></div>
+            <input type="range" id="rngP3" min="0" max="900" step="25" value="150" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <div class="field-label"><span>Années avant juil. 2028</span><span class="field-val" id="lblPast">14 ans</span></div>
+            <input type="range" id="rngPast" min="0" max="35" value="14" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Pension actuelle brute (décote)</span><span class="field-val" id="lblCurPen">1 034 €</span></div>
+            <input type="range" id="rngCurPen" min="500" max="2200" step="10" value="1034" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Palier 2e pilier FSC</span></div>
+            <select id="selP2">
+              <option value="56.80" selected>Palier 1 : 56,80 €/m (cible 250 € sur 43 ans)</option>
+              <option value="113.60">Palier 2 : 113,60 €/m (cible 500 € sur 43 ans)</option>
+              <option value="170.40">Palier 3 : 170,40 €/m (cible 750 € sur 43 ans)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label"><span>Option successorale (2e &amp; 3e piliers)</span></div>
+            <select id="selSucc">
+              <option value="0.50" selected>Option 3 — 50 / 50 (scénario moyen)</option>
+              <option value="1.00">Option 1 — 100 % échelonné (5 × 20 %)</option>
+              <option value="0.00">Option 2 — 100 % transfert comptes FSC</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Enfants à charge (2 enfants : 10 et 13 ans)</span></div>
+            <select id="selEnf">
+              <option value="2" selected>2 enfants (abatt. IR 8 000 € plein ≤ 55 k€)</option>
+              <option value="1">1 enfant (4 000 €)</option>
+              <option value="0">0 enfant</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkDiv" /> Inclure le dividende citoyen FSC dans l’encours affiché (~343 €/an → ~1 327 €/an)</label>
+          <label><input type="checkbox" id="chkShockHealth" /> Crash-test sanitaire / mortalité (4,5 %, −0,5 pt rendement)</label>
+          <label><input type="checkbox" id="chkShockMacro" /> Crash-test macro / stagflation (soupape externe, −0,7 pt)</label>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="kpi-card">
+          <div class="kpi-eyebrow">Répartition actuelle (décote)</div>
+          <div class="kpi-main" id="kpiRep">1 034 €</div>
+          <div class="kpi-sub">Capital transmissible : 0 €</div>
+        </div>
+        <div class="kpi-card emerald">
+          <div class="kpi-eyebrow">Pension modèle estimée</div>
+          <div class="kpi-main" id="kpiMod">—</div>
+          <div class="kpi-sub" id="kpiModSub">1er pilier + rentes 2e/3e</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-eyebrow">Capital 2e + 3e piliers</div>
+          <div class="kpi-main" id="kpiCap">—</div>
+          <div class="kpi-sub" id="kpiCapSub">Rendement cible 4,0 % net</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-eyebrow">Transmission (5 × 20 %)</div>
+          <div class="kpi-main" id="kpiSucc">—</div>
+          <div class="kpi-sub" id="kpiSuccSub">Option 3 — 50 / 50</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span>1. Dette / PIB (Statu quo vs Modèle)</span></div>
+          <div class="svg-box" id="chart1"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>2. Capitalisation FSC cumulée</span></div>
+          <div class="svg-box" id="chart2"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>3. Dévolution 5 tranches (A0 → A12)</span></div>
+          <div class="svg-box" id="chart3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 -->
+    <section class="tab-panel" id="tab-comp">
+      <div class="card">
+        <div class="card-title"><span>Comparatif clair : Répartition actuelle vs Modèle 3 piliers (2028)</span></div>
+        <table>
+          <thead>
+            <tr><th>Critère</th><th class="num">Répartition (statu quo)</th><th class="num">Modèle 2028 (3 piliers)</th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 -->
+    <section class="tab-panel" id="tab-rules">
+      <div class="callout gold">
+        <strong>Note de transparence (alignement Manuscrit Partie II) :</strong> les paliers 250 / 500 / 750 € du 2e pilier sont calibrés sur <strong>43 annuités</strong>. Pour un quadra de 42 ans visant un départ à 65 ans (23 ans restants), le simulateur calcule la capitalisation réelle sur ces 23 années. Le double verrou <em>15 ans résidence + 10 ans cotisation</em> reste à harmoniser dans le manuscrit.
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Chronologie &amp; règles macroéconomiques (Section 3.6, 4.1, 4.5 &amp; 8.3)</span></div>
+        <table>
+          <thead><tr><th>Mécanisme</th><th>Règle vérifiée</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1er pilier dégressif</strong></td><td>19,80 % (2028) → 18,40 % (2033) → 16,80 % (2038) → 14,20 % (2048) → 12,50 % (2055) → 11,40 % à maturité (~2062).</td></tr>
+            <tr><td><strong>Extinction CNSD</strong></td><td>6,0 % jusqu’au passage sous 95 % du PIB (fin 2034 à 93,7 %), puis 5 / 4 / 3 / 2 / 1 / 0,5 / 0 % (extinction 2048, avancée à 2044 avec attaque directe +14 Md€/an).</td></tr>
+            <tr><td><strong>Crash-test sanitaire (4,5 %)</strong></td><td>Corridor de liquidité FSC (coussin 10 %) + échelonnement 5 × 20 % aux années 0, 3, 6, 9 et 12 (charge lissée ~7,7 % des flux entrants naturels).</td></tr>
+            <tr><td><strong>Crash-test macro / stagflation</strong></td><td>Soupape externe abaissant le quota France/UE de 65 % → 50 % → 40 % et lissage actuariel sur 5 ans.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Module 08 — Résurgence de la France • Fichier HTML autonome sans dépendance externe (prêt pour GitHub Pages).</span>
+    <span>Calibrage Manuscrit Partie II (Sections 3.6, 4.1, 4.2, 4.3, 4.5, 8.3 &amp; 8.6).</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const fmt0 = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
+
+      function render() {
+        const age = +el("rngAge").value;
+        const ret = +el("rngRet").value;
+        const brut = +el("rngBrut").value;
+        const p3q = +el("rngP3").value;
+        const past = +el("rngPast").value;
+        const curPen = +el("rngCurPen").value;
+        const p2m = +el("selP2").value;
+        const succShare = +el("selSucc").value;
+        const incDiv = el("chkDiv").checked;
+        const shockH = el("chkShockHealth").checked;
+        const shockM = el("chkShockMacro").checked;
+
+        el("lblAge").textContent = age + " ans";
+        el("lblRet").textContent = ret + " ans";
+        el("lblBrut").textContent = fmt0(brut);
+        el("lblP3").textContent = p3q + " €";
+        el("lblPast").textContent = past + " ans";
+        el("lblCurPen").textContent = fmt0(curPen);
+
+        const years = Math.max(1, ret - age);
+        let r = 0.04;
+        if (shockH) r -= 0.005;
+        if (shockM) r -= 0.007;
+
+        const p2Annual = p2m * 12;
+        const p3Annual = p3q * 4;
+        const vfP2 = p2Annual * ((Math.pow(1 + r, years) - 1) / r);
+        const vfP3 = p3Annual * ((Math.pow(1 + r, years) - 1) / r);
+
+        let vfDiv = 0;
+        for (let i = 0; i < years; i++) {
+          const y = 2028 + i;
+          const d = y <= 2032 ? 343 : y <= 2037 ? 1500 : 1327;
+          vfDiv = vfDiv * (1 + r) + d;
+        }
+        const capBase = vfP2 + vfP3;
+        const capTotal = capBase + (incDiv ? vfDiv : 0);
+
+        const crist = (past / 43) * 1000;
+        const socleAdd = (years / 43) * 1000 * 0.65;
+        const rente = (capBase * r) / 12;
+        const penMod = Math.max(curPen * 0.92, crist + socleAdd) + rente;
+
+        const retainedRatio = 0.318127;
+        const succVal = capBase * (succShare + (1 - succShare) * retainedRatio);
+
+        el("kpiRep").textContent = fmt0(curPen) + "/m";
+        el("kpiMod").textContent = fmt0(penMod) + "/m";
+        el("kpiModSub").textContent = `Dont rente 2e+3e : ~${fmt0(rente)}/m`;
+        el("kpiCap").textContent = fmt0(capTotal);
+        el("kpiCapSub").textContent = `Sur ${years} ans à ${(r*100).toFixed(1).replace(".", ",")} %/an`;
+        el("kpiSucc").textContent = fmt0(succVal);
+        el("kpiSuccSub").textContent = succShare === 0.5 ? "Option 3 — 50 / 50" : succShare === 1 ? "Option 1 — 100 % échelonné" : "Option 2 — 100 % FSC";
+
+        // Chart 1: Debt/PIB
+        const debtSq = [118.8, 126, 136, 148, 162];
+        const debtMod = [120.7, 93.7, 79.2, 52.8, 45.3];
+        const toPoly = (arr, maxV) => arr.map((v, i) => `${28 + i * 58},${130 - (v / maxV) * 105}`).join(" ");
+        el("chart1").innerHTML = `<svg viewBox="0 0 280 155" width="100%">
+          <polyline fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3" points="${toPoly(debtSq, 180)}" />
+          <polyline fill="none" stroke="#0f2942" stroke-width="3" points="${toPoly(debtMod, 180)}" />
+          <text x="28" y="148" font-size="10" fill="#64748b">2028</text><text x="242" y="148" font-size="10" fill="#64748b">2052+</text>
+        </svg>`;
+
+        // Chart 2: FSC capital
+        const pts = [0, 0.25, 0.5, 0.75, 1.0];
+        const capSeries = pts.map((f) => {
+          const n = Math.max(0, Math.round(f * years));
+          if (n === 0) return 0;
+          return p2Annual * ((Math.pow(1 + r, n) - 1) / r) + p3Annual * ((Math.pow(1 + r, n) - 1) / r);
+        });
+        const maxC = Math.max(1, ...capSeries);
+        el("chart2").innerHTML = `<svg viewBox="0 0 280 155" width="100%">
+          <polyline fill="none" stroke="#10b981" stroke-width="3" points="${capSeries.map((v, i) => `${28 + i * 58},${130 - (v / maxC) * 105}`).join(" ")}" />
+          <text x="28" y="148" font-size="10" fill="#64748b">0 an</text><text x="238" y="148" font-size="10" fill="#047857">${Math.round(maxC / 1000)} k€</text>
+        </svg>`;
+
+        // Chart 3: Tranches 0,3,6,9,12
+        const tr = [0.2, 0.4, 0.6, 0.8, 1.0];
+        el("chart3").innerHTML = `<svg viewBox="0 0 280 155" width="100%">
+          ${tr.map((p, i) => `<rect x="${28 + i * 48}" y="${130 - p * 95}" width="32" height="${p * 95}" fill="${i === 4 ? "#c9a227" : "#0f2942"}" rx="4" />`).join("")}
+          <text x="28" y="148" font-size="10" fill="#64748b">A0 → A3 → A6 → A9 → A12</text>
+        </svg>`;
+
+        el("cmpBody").innerHTML = `
+          <tr><td>Pension mensuelle estimée</td><td class="num">${fmt0(curPen)} (décote)</td><td class="num pos">${fmt0(penMod)} (1er + 2e + 3e)</td></tr>
+          <tr><td>Capital cumulé 2e + 3e piliers</td><td class="num">0 €</td><td class="num">${fmt0(capBase)}</td></tr>
+          <tr><td>Dividende citoyen cumulé (hors encours)</td><td class="num">0 €</td><td class="num">${fmt0(vfDiv)}</td></tr>
+          <tr><td>Capital transmissible aux héritiers</td><td class="num">0 €</td><td class="num pos">${fmt0(succVal)}</td></tr>
+          <tr><td>Protection contre les chocs</td><td class="num">Hausse âge / cotisations</td><td class="num">Plancher IPC+1 % &amp; lissage</td></tr>
+        `;
+      }
+
+      ["rngAge", "rngRet", "rngBrut", "rngP3", "rngPast", "rngCurPen", "selP2", "selSucc", "selEnf", "chkDiv", "chkShockHealth", "chkShockMacro"].forEach((id) => {
+        el(id).addEventListener("input", render);
+        el(id).addEventListener("change", render);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
