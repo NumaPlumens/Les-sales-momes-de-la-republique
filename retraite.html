@@ -116,4 +116,320 @@
       </div>
       <div class="pill-stack">
         <div class="pill-lock">🔒 Pensions liquidées &amp; réversions 54 % figées au 01/07/2028</div>
-        <div class="pill-status">43 annuités • FSC 65/1
+        <div class="pill-status">43 annuités • FSC 65/15/20 • Annexe D</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="sim" type="button">1. Simulation Pension &amp; Sas w(d)</button>
+      <button class="tab-btn" data-tab="succ" type="button">2. Dévolution Successorale (5 × 20 %)</button>
+      <button class="tab-btn" data-tab="rules" type="button">3. Cascade DET, Paliers &amp; Annexe D</button>
+    </nav>
+
+    <!-- ONGLET 1 -->
+    <section class="tab-panel active" id="tab-sim">
+      <div class="card">
+        <div class="card-title"><span>Paramétrez votre carrière, votre horizon au 01/07/2028 &amp; vos piliers</span></div>
+        <div class="grid-4">
+          <div class="field">
+            <div class="field-label"><span>Annuités validées au départ (réf. 43)</span><span class="field-val" id="lblAnn">43 ans</span></div>
+            <input type="range" id="rngAnn" min="5" max="45" step="1" value="43" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Années cotisées avant juil. 2028</span><span class="field-val" id="lblPast">14 ans</span></div>
+            <input type="range" id="rngPast" min="0" max="40" step="1" value="14" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Distance d au départ (au 01/07/2028)</span><span class="field-val" id="lblDist">12 ans</span></div>
+            <input type="range" id="rngDist" min="0" max="43" step="1" value="12" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Durée de capitalisation (ans)</span><span class="field-val" id="lblYears">43 ans</span></div>
+            <input type="range" id="rngYears" min="5" max="43" step="1" value="43" />
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="field">
+            <div class="field-label"><span>Palier 2e pilier FSC (100 % des actifs)</span></div>
+            <select id="selP2">
+              <option value="56.80">56,80 €/m (cible 250 €/m sur 43 ans)</option>
+              <option value="113.60" selected>113,60 €/m (cible 500 €/m sur 43 ans)</option>
+              <option value="170.40">170,40 €/m (cible 750 €/m sur 43 ans)</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>3e pilier volontaire (ouvert à tous, €/m)</span><span class="field-val" id="lblP3">50 €</span></div>
+            <input type="range" id="rngP3" min="0" max="500" step="10" value="50" />
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Rendement net FSC (repère prudent 4,0 %)</span><span class="field-val" id="lblRate">4,0 %</span></div>
+            <input type="range" id="rngRate" min="2.0" max="6.0" step="0.2" value="4.0" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkResidence" checked /> Double verrou rempli (≥ 15 ans résidence &amp; ≥ 10 ans cotisation)</label>
+          <label><input type="checkbox" id="chkReversion" checked /> Réversion 1er pilier maintenue (54 %)</label>
+          <span style="margin-left:auto;color:var(--navy);font-family:var(--mono);font-size:0.79rem;" id="lblWdBadge">w(d) = 0,60 (dégressivité 10–15 ans)</span>
+        </div>
+      </div>
+
+      <div class="callout gold" id="calibBanner">—</div>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="kpi-card">
+          <div class="kpi-eyebrow">1er pilier (après option &amp; sas w(d))</div>
+          <div class="kpi-main" id="kpiP1">—</div>
+          <div class="kpi-sub" id="kpiP1Sub">—</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-eyebrow">Rente 2e + 3e piliers (intérêts)</div>
+          <div class="kpi-main" id="kpiRente">—</div>
+          <div class="kpi-sub">Capital conservé &amp; transmissible</div>
+        </div>
+        <div class="kpi-card emerald">
+          <div class="kpi-eyebrow">Pension mensuelle totale estimée</div>
+          <div class="kpi-main" id="kpiTotal">—</div>
+          <div class="kpi-sub" id="kpiRevSub">—</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-eyebrow">Capital cumulé FSC (2e + 3e)</div>
+          <div class="kpi-main" id="kpiCap">—</div>
+          <div class="kpi-sub">Repère 4,0 % (intérêts composés au-delà)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Décomposition de la retraite (Règles Manuscrit Partie II &amp; Annexe D)</span></div>
+        <table>
+          <thead><tr><th>Pilier / Composante</th><th class="num">Règle / Annexe D</th><th class="num">Montant</th></tr></thead>
+          <tbody id="retBody"></tbody>
+        </table>
+        <div class="callout emerald" style="margin-top:12px;margin-bottom:0;">
+          <strong>3e pilier universel (cohortes charnières) :</strong> le 3e pilier reste ouvert à <em>tout actif</em>, y compris à celles et ceux qui conservent la protection du sas 10–15 ans. Le repère de 4,0 % est un objectif prudent : au-delà, les intérêts composés amplifient le capital patrimonial transmissible.
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 -->
+    <section class="tab-panel" id="tab-succ">
+      <div class="card">
+        <div class="card-title"><span>Dévolution successorale des 2e et 3e piliers (Section 4.4 &amp; Annexe C.1)</span></div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field">
+            <div class="field-label"><span>Option successorale</span></div>
+            <select id="selOpt">
+              <option value="opt1">Option 1 — 100 % versement échelonné (5 × 20 %)</option>
+              <option value="opt2">Option 2 — 100 % transfert comptes retraite FSC</option>
+              <option value="opt3" selected>Option 3 — Fusion 50 / 50 (échelonné + FSC)</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Capital au décès (lié au simulateur ou repère)</span></div>
+            <select id="selCapRef">
+              <option value="sim" selected>Capital simulé dans l’onglet 1</option>
+              <option value="150000">Repère Annexe C.1 : 150 000 €</option>
+              <option value="200000">Repère Annexe C.1 : 200 000 €</option>
+              <option value="250000">Repère Annexe C.1 : 250 000 €</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Jalons (années)</th><th class="num">Part versée</th><th class="num">Part transférée FSC</th></tr>
+          </thead>
+          <tbody id="succBody"></tbody>
+        </table>
+        <div class="callout emerald" style="margin-top:12px;margin-bottom:0;">
+          <strong>Intérêts résiduels :</strong> pendant l’échelonnement (années 0, 3, 6, 9 et 12), les intérêts sur le solde résiduel au FSC restent acquis au fonds pour couvrir les frais de gestion et la liquidité (réversion 1er pilier maintenue à 54 % et figée pour les liquidations antérieures au 01/07/2028).
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 -->
+    <section class="tab-panel" id="tab-rules">
+      <div class="card">
+        <div class="card-title"><span>Cascade budgétaire DET → SSU → FSC (Section 4.2.B &amp; Annexe D)</span></div>
+        <div class="cascade-flow">
+          <div class="cascade-step">Excédent État régalien (E_régalien)</div>
+          <span class="cascade-arrow">→</span>
+          <div class="cascade-step gold">DET brute (Dotation d’Équilibre Transitoire)</div>
+          <span class="cascade-arrow">→</span>
+          <div class="cascade-step">SSU (couverture différentielle sas 10–15 ans)</div>
+          <span class="cascade-arrow">→</span>
+          <div class="cascade-step emerald">Reliquat net → FSC (Dividende citoyen)</div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="field">
+            <div class="field-label"><span>Scénario de pic DET (paramètre <code>DET_PIC_MDE</code>)</span></div>
+            <select id="selDetScenario">
+              <option value="11.5" selected>Scénario central : 11,5 Md€/an (fourchette 10–13 Md€/an sur 2028–2032)</option>
+              <option value="18.0">Stress-test haut : 18,0 Md€/an (borne haute 16–20 Md€/an)</option>
+            </select>
+          </div>
+          <div class="callout" style="margin-bottom:0;">
+            <strong>Précision comptable :</strong> la cotisation dégressive du 1er pilier, les réserves dédiées et la marge de CSG bouclent la base SSU (<strong>389,65 Md€</strong> en 2028). La <strong>DET</strong> agit en complément différentiel pour absorber <code>Δ_sas 10–15 ans</code> (dégressivité 2033–2042, extinction à 0 € dès 2043), sans dette nouvelle.
+          </div>
+        </div>
+
+        <div class="formula-box" id="detFormulaBox">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Dégressivité du 1er pilier, gouvernance FSC &amp; garde-fou calendaire</span></div>
+        <table>
+          <thead><tr><th>Jalons / Paramètres</th><th>Règle vérifiée</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Garde-fou d’exécution</strong></td><td>7 à 8 mois de préparation technique préalable, puis <strong>6 mois de marche à blanc</strong> avant l’activation pleine.</td></tr>
+            <tr><td><strong>Dégressivité 1er pilier</strong></td><td>19,80 % (2028) → 18,40 % (2033) → 16,80 % (2038) → 14,20 % (2048) → 12,50 % (2055) → 11,40 % plancher (~2062).</td></tr>
+            <tr><td><strong>Immuabilité &amp; sas (01/07/2028)</strong></td><td>Pensions liquidées et réversions (54 %) figées. Sas plein 0–10 ans (<code>w(d) = 1</code>), dégressivité 10–15 ans (<code>w(d) = (15 - d)/5</code>), <code>0</code> au-delà (Annexe D).</td></tr>
+            <tr><td><strong>Allocation FSC (CDC / HCPER)</strong></td><td>65 % France/UE, 15 % marchés émergents, 20 % besoins primaires mondiaux ; coussin de liquidité 10 % ; lissage actuariel sur 5 ans.</td></tr>
+            <tr><td><strong>Fiscalité 2e &amp; 3e piliers</strong></td><td>Exonération d’IR, CSG/CNSD au-delà de 1 200 €/m, taxe flux 1,00 % uniquement à la sortie du FSC (0 % en Options 2 et 3).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Module 04 — Exécution 100 % locale (sans serveur, base de données ni enregistrement des saisies).</span>
+    <span>Prospective alignée Manuscrit Partie II &amp; Annexe D (7–8 mois prépa + 6 mois marche à blanc).</span>
+    <span> • <a href="https://VOTRE-LIEN-MARCHAND.fr" target="_blank" rel="noopener noreferrer" style="color:#0f2942;font-weight:700;text-decoration:none;">Lire l’ouvrage : Les sales mômes de la République →</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const fmt0 = (v) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
+
+      // Paramètre Annexe D : pic central DET = 11.5 Md€/an (fourchette 10-13 Md€/an)
+      const E_REGALIEN_RELIQUAT_2028 = 10.3; // Md€ disponibles en 2028 après dette (49,7) et FSRE (20,0)
+
+      function weightSas(d) {
+        if (d <= 10) return 1.0;
+        if (d <= 15) return (15 - d) / 5;
+        return 0.0;
+      }
+
+      function computeCap(p2, p3, years, r) {
+        const rm = r / 12;
+        const n = years * 12;
+        const factor = rm > 0 ? (Math.pow(1 + rm, n) - 1) / rm : n;
+        const capP2 = p2 * factor;
+        const capP3 = p3 * factor;
+        return { capP2, capP3, capTotal: capP2 + capP3 };
+      }
+
+      function render() {
+        const ann = +el("rngAnn").value;
+        const past = +el("rngPast").value;
+        const dist = +el("rngDist").value;
+        const years = +el("rngYears").value;
+        const p2 = +el("selP2").value;
+        const p3 = +el("rngP3").value;
+        const r = +el("rngRate").value / 100;
+        const okRes = el("chkResidence").checked;
+        const revOn = el("chkReversion").checked;
+        const detPic = +el("selDetScenario").value;
+
+        el("lblAnn").textContent = ann + " ans";
+        el("lblPast").textContent = past + " ans";
+        el("lblDist").textContent = dist + " ans";
+        el("lblYears").textContent = years + " ans";
+        el("lblP3").textContent = p3 + " €";
+        el("lblRate").textContent = (r * 100).toFixed(1).replace(".", ",") + " %";
+
+        // Pondération Annexe D : w(d)
+        const w = weightSas(dist);
+        const wLabel = w === 1 ? "sas plein (0–10 ans)" : w === 0 ? "hors sas (> 15 ans)" : "dégressivité (10–15 ans)";
+        el("lblWdBadge").textContent = `w(d) = ${w.toFixed(2).replace(".", ",")} (${wLabel})`;
+
+        const okCotis = ann >= 10;
+        let pSocle = 0;
+        let p1Rule = "";
+        if (!okRes || !okCotis) {
+          pSocle = 500;
+          p1Rule = "Filet binaire 500 € (< 10 ans cotis. ou < 15 ans rés.)";
+        } else if (ann >= 43) {
+          pSocle = 1000;
+          p1Rule = "Socle plein 43/43 annuités";
+        } else {
+          pSocle = (ann / 43) * 1000;
+          p1Rule = `Proratisation ${ann}/43 × 1 000 €`;
+        }
+
+        const pCrist = (past / 43) * 1000;
+        const pRef = Math.max(pCrist, pSocle);
+        // Équation Annexe D : P_1er_pilier = P_socle + w(d) * max(0, P_ref - P_socle)
+        const p1BonusSas = w * Math.max(0, pRef - pSocle);
+        const p1Retenu = pSocle + p1BonusSas;
+
+        const caps = computeCap(p2, p3, years, r);
+        const rente = (caps.capTotal * r) / 12;
+        const total = p1Retenu + rente;
+        const reversion = revOn ? p1Retenu * 0.54 : 0;
+
+        el("calibBanner").innerHTML = years === 43 && p2 === 113.60 && p3 === 0 && r === 0.04
+          ? `<strong>Calibrage Annexe D &amp; Section 4.3 :</strong> 113,60 €/mois sur 43 ans à 4,0 % produit ~150 000 € de capital et 500 €/mois de rente d’intérêts.`
+          : `<strong>Projection prospective (${years} ans à ${(r*100).toFixed(1).replace(".", ",")} %) :</strong> les paliers 250 / 500 / 750 € de référence sont calibrés sur 43 annuités à 4,0 %. Capital simulé : <strong>${fmt0(caps.capTotal)}</strong> (les intérêts composés s’appliquent pleinement si le rendement dépasse 4,0 %).`;
+
+        el("kpiP1").textContent = fmt0(p1Retenu);
+        el("kpiP1Sub").textContent = p1BonusSas > 0 ? `Inclut garantie sas +${fmt0(p1BonusSas)} (w=${w.toFixed(2)})` : p1Rule;
+        el("kpiRente").textContent = fmt0(rente);
+        el("kpiTotal").textContent = fmt0(total);
+        el("kpiRevSub").textContent = revOn ? `Réversion 1er pilier : ${fmt0(reversion)}/m` : "Sans réversion";
+        el("kpiCap").textContent = fmt0(caps.capTotal);
+
+        el("retBody").innerHTML = `
+          <tr><td>1er pilier (socle / prorata / filet)</td><td class="num">${p1Rule}</td><td class="num">${fmt0(pSocle)}</td></tr>
+          <tr><td>Droits cristallisés (avant 01/07/2028)</td><td class="num">${past}/43 réf.</td><td class="num">${fmt0(pCrist)}</td></tr>
+          <tr><td>Complément différentiel sas <code>w(d)</code></td><td class="num">w(${dist}) = ${w.toFixed(2).replace(".", ",")}</td><td class="num pos">+${fmt0(p1BonusSas)}</td></tr>
+          <tr><td>Rente 2e pilier FSC (intérêts seuls)</td><td class="num">${fmt0(p2)}/m cotis.</td><td class="num pos">+${fmt0((caps.capP2 * r) / 12)}</td></tr>
+          <tr><td>Rente 3e pilier volontaire (intérêts seuls)</td><td class="num">${fmt0(p3)}/m cotis.</td><td class="num pos">+${fmt0((caps.capP3 * r) / 12)}</td></tr>
+          <tr class="total-row"><td>Pension mensuelle totale</td><td class="num">1er + sas + 2e + 3e</td><td class="num">${fmt0(total)}</td></tr>
+        `;
+
+        // Succession table
+        const capRefSel = el("selCapRef").value;
+        const capBase = capRefSel === "sim" ? caps.capTotal : +capRefSel;
+        const opt = el("selOpt").value;
+        const cashShare = opt === "opt1" ? 1.0 : opt === "opt2" ? 0.0 : 0.5;
+        const fscShare = 1.0 - cashShare;
+        const steps = [0, 3, 6, 9, 12];
+        el("succBody").innerHTML = steps.map((yr) => {
+          const tranche = capBase * 0.20;
+          return `<tr><td>Année ${yr}</td><td class="num">${fmt0(tranche * cashShare)}</td><td class="num">${fmt0(tranche * fscShare)}</td></tr>`;
+        }).join("");
+
+        // Cascade DET (Onglet 3)
+        const detConsommee = Math.min(E_REGALIEN_RELIQUAT_2028, detPic);
+        const dCitoyenNet = Math.max(0, E_REGALIEN_RELIQUAT_2028 - detConsommee);
+        el("detFormulaBox").textContent =
+          `DET_brute (2028)      = ${E_REGALIEN_RELIQUAT_2028.toFixed(1).replace(".", ",")} Md€ (reliquat État après dette & FSRE)\n` +
+          `DET_PIC_MDE (besoin)  = ${detPic.toFixed(1).replace(".", ",")} Md€/an (dégressivité 2033–2042, 0 € en 2043)\n` +
+          `DET_consommée (SSU)   = min(DET_brute, DET_PIC_MDE) = ${detConsommee.toFixed(1).replace(".", ",")} Md€\n` +
+          `D_citoyen_net (FSC)   = max(0, DET_brute - DET_consommée) = ${dCitoyenNet.toFixed(1).replace(".", ",")} Md€ (puis hausse dès extinction DET)`;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          el("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      ["rngAnn", "rngPast", "rngDist", "rngYears", "selP2", "rngP3", "rngRate", "chkResidence", "chkReversion", "selOpt", "selCapRef", "selDetScenario"].forEach((id) => {
+        el(id).addEventListener("input", render);
+        el(id).addEventListener("change", render);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
