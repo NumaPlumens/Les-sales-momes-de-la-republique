@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Résilience de la France — Architecture systémique & Simulateurs (Modèle 2028)</title>
-  <meta name="description" content="Portail interactif et simulateurs du modèle Résilience de la France : projection prospective sur le bulletin de paie, le pouvoir d'achat, les droits sociaux, la retraite, l'impôt, les entreprises, les communes et la trajectoire 2028-2068." />
+  <meta name="description" content="Portail interactif et simulateurs du modèle Résilience de la France : projection prospective issue du manuscrit Les sales mômes de la République (V Ultime) — simulateur d'architecture globale, bulletin de paie, pouvoir d'achat, droits sociaux, retraite, impôts, entreprises, communes et trajectoire 2028-2068." />
   <style>
     :root {
       --navy-deep: #091c2e;
@@ -125,7 +125,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
     }
-    .caveat { font-size: 0.74rem; color: #94a3b8; max-width: 520px; }
+    .caveat { font-size: 0.74rem; color: #94a3b8; max-width: 560px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-gold {
       display: inline-flex; align-items: center; gap: 6px;
@@ -141,7 +141,7 @@
     }
     .btn-ghost:hover { background: rgba(255,255,255,0.08); }
 
-    /* ACTE III — GRILLE DES 8 SIMULATEURS */
+    /* ACTE III — GRILLE DES SIMULATEURS */
     .container { max-width: 1180px; margin: 0 auto; padding: 40px 18px 64px; }
     .section-head { margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
     .section-head h2 { margin: 0; font-size: 1.5rem; color: var(--navy); font-weight: 800; }
@@ -159,6 +159,17 @@
     }
     .tile:hover { transform: translateY(-2px); border-color: var(--gold); }
     .tile.featured { border-top-color: var(--gold); background: linear-gradient(180deg, #fffdf6 0%, #fff 45%); }
+    .tile.global-featured {
+      grid-column: 1 / -1;
+      border-top-color: var(--gold);
+      background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%);
+      color: #fff;
+      border-color: rgba(201,162,39,0.45);
+    }
+    .tile.global-featured h3 { color: #fff; font-size: 1.25rem; }
+    .tile.global-featured p { color: #cbd5e1; max-width: 820px; }
+    .tile.global-featured .num { color: var(--gold-light); }
+    .tile.global-featured .cta { color: var(--gold-light); }
     .num { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); }
     .tile h3 { margin: 6px 0; font-size: 1.05rem; color: var(--navy); }
     .tile p { margin: 0 0 14px; font-size: 0.84rem; color: var(--slate-500); }
@@ -184,9 +195,9 @@
   <!-- ACTE I & II : SCÉNOGRAPHIE INTERACTIVE -->
   <section class="stage">
     <div class="stage-inner">
-      <div class="badge">Simulation prospective • Modèle 2028</div>
+      <div class="badge">Projection prospective • Manuscrit V Ultime</div>
       <h1>Résilience de la France</h1>
-      <p class="subtitle">Combien rentre sur votre compte chaque mois aujourd’hui — et que change le modèle 2028 sur votre pouvoir d’achat réel ? Testez en direct avant d’auditer les 8 simulateurs complets.</p>
+      <p class="subtitle">Combien rentre sur votre compte chaque mois aujourd’hui — et que change le modèle 2028 sur votre pouvoir d’achat réel ? Testez en direct avant d’auditer l’architecture globale et les 8 simulateurs complets.</p>
 
       <div class="console">
         <div class="console-top">
@@ -253,11 +264,12 @@
 
         <div class="console-foot">
           <div class="caveat">
-            Estimation prospective alignée sur les paramètres de lancement 2028 (célibataire 1 part, palier 2e pilier 56,80 €, taxe flux B2C 1,00 % déduite). Séparez toujours le net versé, les baisses de prix et le dividende FSC optionnel.
+            Projection prospective issue du manuscrit <em>Les sales mômes de la République</em> (V Ultime), alignée sur les paramètres de lancement 2028 (célibataire 1 part, palier 2e pilier 56,80 €, taxe flux B2C 1,00 % déduite). Il ne s’agit ni d’une prédiction officielle ni d’un engagement budgétaire.
           </div>
           <div class="hero-actions">
+            <a class="btn-ghost" href="simulateur-global.html">Simulateur global →</a>
             <a class="btn-ghost" href="crash-test-bulletin-paie-2028.html">Auditer ma fiche de paie →</a>
-            <a class="btn-gold" href="#modules">Explorer les 8 simulateurs ↓</a>
+            <a class="btn-gold" href="#modules">Explorer les simulateurs ↓</a>
           </div>
         </div>
       </div>
@@ -268,16 +280,25 @@
   <main class="container" id="modules">
     <div class="section-head">
       <div>
-        <h2>L’architecture complète en 8 simulateurs + rétrospective</h2>
+        <h2>L’architecture complète : simulateur global, 8 modules &amp; rétrospective</h2>
         <p>Chaque module est autonome, sans dépendance externe, et vérifie un bloc budgétaire précis.</p>
       </div>
     </div>
 
     <div class="notice">
-      <strong>Règle d’assemblage intégral :</strong> cette suite forme un système interdépendant (5 blocs budgétaires étanches, verrou référendaire à 55 %, flux scripturaux verrouillés à 1,00 %). Ouvrez un module ci-dessous pour tester les paramètres en direct.
+      <strong>Note de lecture — projection issue du manuscrit :</strong> les paramètres de cette suite sont des projections prospectives fondées sur le manuscrit <em>Les sales mômes de la République</em> (V Ultime) et ses arbitrages associés. Ils forment un système interdépendant (5 blocs budgétaires étanches, verrou référendaire à 55 %, flux scripturaux verrouillés à 1,00 %) à lire en priorité avec le simulateur global.
     </div>
 
     <div class="grid">
+      <a class="tile global-featured" href="simulateur-global.html">
+        <div>
+          <span class="num">Clef de voûte • Banc d’essai auditable</span>
+          <h3>Simulateur architecture globale les salles mômes de la République</h3>
+          <p>Couplages en cascade (DET → SSU → FSC), 5 garde-fous non négociables, réindustrialisation 0–20 points, plages d’évitement/cycle, modes Doctrine / Contradicteur, import JSON sécurisé et fiche de reproductibilité imprimable.</p>
+        </div>
+        <span class="cta">Ouvrir le simulateur global →</span>
+      </a>
+
       <a class="tile" href="crash-test-bulletin-paie-2028.html"><div><span class="num">Module 01</span><h3>Bulletin de paie</h3><p>Avant / Après réforme, primes hors brut, pouvoir d’achat réel et bonus FSC.</p></div><span class="cta">Ouvrir →</span></a>
       <a class="tile" href="caddie.html"><div><span class="num">Module 02</span><h3>Caddie / Le Vrai Prix</h3><p>TVA modulée (0 / 11 / 25 %), CACSF universelle 7 % (seuil 65 % VA) et tests témoins.</p></div><span class="cta">Ouvrir →</span></a>
       <a class="tile" href="droits-sociaux.html"><div><span class="num">Module 03</span><h3>Droits sociaux</h3><p>Statuts unifiés, logement, parentalité, handicap, GIR 1–2 et filets de sécurité.</p></div><span class="cta">Ouvrir →</span></a>
@@ -292,15 +313,15 @@
     <div class="book-card">
       <div>
         <h3>Lire l’ouvrage de référence : Les sales mômes de la République</h3>
-        <p>Retrouvez l’intégralité des démonstrations, des annexes chiffrées et des garde-fous institutionnels du modèle Résilience de la France derrière ces 8 simulateurs interactifs.</p>
+        <p>Retrouvez l’intégralité des démonstrations, des annexes chiffrées et des garde-fous institutionnels du modèle Résilience de la France derrière le simulateur global et ces 8 modules interactifs.</p>
       </div>
       <a class="btn-gold" href="https://VOTRE-LIEN-MARCHAND.fr" target="_blank" rel="noopener noreferrer">Commander le livre →</a>
     </div>
   </main>
 
   <footer>
-    <span>Résilience de la France — Fichiers HTML autonomes sans dépendance externe.</span>
-    <span>Déployables directement à la racine d’un dépôt GitHub Pages.</span>
+    <span>Projection prospective fondée sur le manuscrit <em>Les sales mômes de la République</em> (V Ultime) — banc d’essai non prédictif.</span>
+    <span>Fichiers HTML autonomes déployables sur GitHub Pages.</span>
   </footer>
 
   <script>
@@ -311,7 +332,6 @@
       const fmtSigned = (v) => (v >= 0 ? "+" : "−") + fmt0(Math.abs(v));
 
       let animState = { net: 0, gains: 0, diff: 0 };
-      let rafId = null;
 
       function animateValue(id, start, end, formatter) {
         const node = el(id);
@@ -408,4 +428,7 @@
     })();
   </script>
 </body>
+</html>
+
+
 </html>

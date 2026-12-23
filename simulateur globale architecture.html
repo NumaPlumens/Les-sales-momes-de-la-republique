@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur architecture globale les salles mômes de la République</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #121923;
+      --panel-2: #182230;
+      --ink: #e8eef5;
+      --muted: #9fb0c4;
+      --line: rgba(232, 238, 245, 0.12);
+      --accent: #d8a24a;
+      --accent-soft: rgba(216, 162, 74, 0.15);
+      --ok: #2fb380;
+      --ok-soft: rgba(47, 179, 128, 0.15);
+      --warn: #e09b2d;
+      --warn-soft: rgba(224, 155, 45, 0.16);
+      --bad: #e35d5b;
+      --bad-soft: rgba(227, 93, 91, 0.16);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(216,162,74,0.12), transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(47,179,128,0.08), transparent 55%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: rgba(18, 25, 35, 0.9);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.01em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .mode-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--ink);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(232,238,245,0.3); }
+    .btn.primary { background: var(--accent); color: #101318; border-color: transparent; }
+    .btn.active-doctrine { background: var(--ok-soft); border-color: var(--ok); color: #9ef0cf; }
+    .btn.active-contradictor { background: var(--bad-soft); border-color: var(--bad); color: #ffaba9; }
+
+    .notice-bar {
+      border: 1px solid rgba(216,162,74,0.35);
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #f6e4c1;
+      margin-bottom: 12px;
+    }
+
+    .provenance-bar {
+      display: none;
+      border: 1px solid rgba(224,155,45,0.55);
+      background: var(--warn-soft);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: #ffe2ab;
+      margin-bottom: 12px;
+    }
+    .provenance-bar.visible { display: block; }
+
+    .guardrails {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .gr-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+    }
+    .gr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill.ok { background: var(--ok-soft); color: #8fe8c5; border-color: rgba(47,179,128,0.4); }
+    .pill.warn { background: var(--warn-soft); color: #ffd48a; border-color: rgba(224,155,45,0.4); }
+    .pill.bad { background: var(--bad-soft); color: #ff9f9d; border-color: rgba(227,93,91,0.45); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .grid-main { grid-template-columns: 1fr; } }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    .control { padding: 11px 0; border-bottom: 1px solid rgba(232,238,245,0.07); }
+    .control:last-child { border-bottom: 0; }
+    .control-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; margin-bottom: 6px; }
+    .val { font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .sub-readout {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: var(--mono);
+    }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } }
+    .kpi { border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 12px; }
+    .kpi .lbl { font-size: 0.76rem; color: var(--muted); }
+    .kpi .num { font-family: var(--mono); font-size: 1.22rem; font-weight: 700; margin-top: 3px; }
+    .kpi .num.bad { color: #ff8e8c; }
+    .kpi .num.ok { color: #7ae5bb; }
+
+    .bars { display: grid; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 92px 1fr 64px; gap: 10px; align-items: center; font-size: 0.82rem; }
+    .bar-track { height: 12px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--ok), var(--accent)); transition: width 0.2s ease; }
+
+    .timeline-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    .timeline-table th, .timeline-table td { padding: 8px 6px; border-bottom: 1px solid rgba(232,238,245,0.08); text-align: left; }
+    .timeline-table th { color: var(--muted); font-weight: 600; }
+
+    .split-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .receipt-box {
+      border: 1px dashed rgba(232,238,245,0.28);
+      background: rgba(11,16,23,0.75);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      max-height: 360px;
+      overflow: auto;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .public-mention {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: rgba(255,255,255,0.03);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contradictor-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(227,93,91,0.45);
+      background: var(--bad-soft);
+      display: none;
+    }
+    .contradictor-box.visible { display: block; }
+    .contradictor-box label { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; margin: 6px 0; cursor: pointer; }
+
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 11px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .seg button.active { background: var(--accent); color: #101318; }
+
+    textarea.import-area {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 10px;
+      resize: vertical;
+    }
+    .audit-log {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #ffd48a;
+      white-space: pre-wrap;
+    }
+
+    code.inline {
+      font-family: var(--mono);
+      background: rgba(255,255,255,0.07);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.82em;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .wrap { max-width: none; padding: 0; }
+      header.top, .notice-bar, .provenance-bar, .guardrails, .tabs, .grid-main, .actions-row, .public-mention {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        border: 1px solid #222;
+        padding: 16px;
+        color: #111;
+        background: #fff;
+        font-family: var(--mono);
+        font-size: 11px;
+        white-space: pre-wrap;
+      }
+    }
+    #print-area { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <h1>Simulateur architecture globale les salles mômes de la République</h1>
+        <p>Banc d’essai prospectif d’architecture • Référentiel : V Ultime + arbitrages retraite co-conçus • <code class="inline" id="sim-version">sim-global v0.2-ultime</code></p>
+      </div>
+      <div class="mode-switch">
+        <button id="btn-doctrine" class="btn active-doctrine" type="button">Mode Doctrine (verrouillé)</button>
+        <button id="btn-contradictor" class="btn" type="button">Mode Contradicteur (dérogatoire)</button>
+        <button id="btn-reset" class="btn" type="button">Réinitialiser</button>
+      </div>
+    </header>
+
+    <div class="notice-bar">
+      <strong>Note d’attention méthodologique :</strong> Ce simulateur est un banc d’essai prospectif d’architecture, pas une prédiction officielle. Les réactions d’évitement, de cycle et de réindustrialisation sont calculées par passe déterministe bornée (sans boucle récursive infinie).
+    </div>
+
+    <div id="provenance-bar" class="provenance-bar">
+      <strong>Verrou d’honnêteté — Configuration importée :</strong> <span id="provenance-text"></span>
+    </div>
+
+    <section class="guardrails" aria-label="Cinq garde-fous non négociables">
+      <div class="gr-card">
+        <div class="gr-head"><span>1. Immuabilité &amp; tuyaux</span><span class="pill ok">VERROUILLÉ</span></div>
+        <div class="muted">Cristallisation 1er juil. 2028 (réversions 54 %). Collectif ≠ 2e/3e piliers.</div>
+      </div>
+      <div class="gr-card">
+        <div class="gr-head"><span>2. Cascade &amp; somme nulle</span><span class="pill ok" id="gr-cascade">ACTIF</span></div>
+        <div class="muted">DET → SSU → FSC résiduel. Marges libérées partagées à 100 %.</div>
+      </div>
+      <div class="gr-card">
+        <div class="gr-head"><span>3. Anti-surchauffe FSC</span><span class="pill ok" id="gr-fsc">SAIN</span></div>
+        <div class="muted" id="gr-fsc-txt">Capacité FR/UE et coussin de liquidité sous contrôle.</div>
+      </div>
+      <div class="gr-card">
+        <div class="gr-head"><span>4. Garde-fou calendaire</span><span class="pill ok">7–8m + 6m</span></div>
+        <div class="muted" id="gr-cnsd-txt">Extinction CNSD conditionnelle : <strong id="cnsd-year-inline">2044</strong>.</div>
+      </div>
+      <div class="gr-card">
+        <div class="gr-head"><span>5. Dette induite</span><span class="pill ok" id="gr-debt">0,0 Md€</span></div>
+        <div class="muted" id="gr-debt-txt">Aucune dérogation active en Doctrine.</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="sim" role="tab">Simulateur</button>
+      <button class="tab-btn" data-tab="hypotheses" role="tab">Hypothèses</button>
+      <button class="tab-btn" data-tab="rules" role="tab">Règles</button>
+    </nav>
+
+    <!-- ONGLET 1 : SIMULATEUR -->
+    <section id="tab-sim" class="tab-panel active">
+      <div class="grid-main">
+        <div>
+          <div class="card">
+            <h2>Curseurs pivots &amp; réactions induites</h2>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="flux-shock"><strong>1. Choc demandé sur l’assiette des flux</strong></label>
+                <span class="val" id="flux-shock-val">0,0 %</span>
+              </div>
+              <input id="flux-shock" type="range" min="-35" max="15" step="0.5" value="0" />
+              <div class="sub-readout">
+                <span id="flux-eff-txt">Assiette effective : 24 000 Md€</span>
+                <span id="avoid-eff-txt">Évitement induit : +0,0 pt</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="reind-pts"><strong>2. Réindustrialisation (points)</strong></label>
+                <span class="val" id="reind-pts-val">14 pts</span>
+              </div>
+              <input id="reind-pts" type="range" min="0" max="20" step="1" value="14" />
+              <div class="sub-readout">
+                <span id="reind-jobs-txt">Emplois/cotisants (indic.) : ~125 000</span>
+                <span id="reind-fsc-txt">Demande FSC : modérée</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="debt-attack"><strong>3. Attaque frontale de la dette</strong></label>
+                <span class="val" id="debt-attack-val">14,0 Md€/an</span>
+              </div>
+              <input id="debt-attack" type="range" min="0" max="22" step="0.5" value="14" />
+              <div class="sub-readout">
+                <span>Repère : 14,0 Md€/an</span>
+                <span id="velocity-txt">Clause vélocité : active</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="cycle-shock"><strong>4. Choc conjoncturel / inflation exogène</strong></label>
+                <span class="val" id="cycle-shock-val">0,0</span>
+              </div>
+              <input id="cycle-shock" type="range" min="-1" max="3" step="0.1" value="0" />
+              <div class="sub-readout">
+                <span id="cycle-eff-txt">Cycle effectif (avec couplage) : 0,0</span>
+                <span id="stag-txt">Anti-stagflation : veille</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="sas-option"><strong>5. Option de transition sas (10–15 ans)</strong></label>
+                <span class="val" id="sas-option-val">50 %</span>
+              </div>
+              <input id="sas-option" type="range" min="0" max="100" step="5" value="50" />
+              <div class="sub-readout">
+                <span>Absorption DET/SSU prioritaire</span>
+                <span id="sas-load-txt">Charge sas : équilibrée</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="p3-recycle"><strong>6. Recyclage vers le 3e pilier (facultatif)</strong></label>
+                <span class="val" id="p3-recycle-val">25 %</span>
+              </div>
+              <input id="p3-recycle" type="range" min="0" max="60" step="5" value="25" />
+              <div class="sub-readout">
+                <span>Tuyau individuel distinct</span>
+                <span>Plafond fiscal respecté</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="fsre-cap"><strong>7. Fin de constitution FSRE (horizon)</strong></label>
+                <span class="val" id="fsre-cap-val">2034</span>
+              </div>
+              <input id="fsre-cap" type="range" min="2032" max="2042" step="1" value="2034" />
+              <div class="sub-readout">
+                <span>Bouffée d’oxygène progressive</span>
+                <span id="fsre-status-txt">Dotation active jusqu’au seuil</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <label for="p2-return"><strong>8. Rendement net 2e pilier (repère ≥ 4 %)</strong></label>
+                <span class="val" id="p2-return-val">4,5 %</span>
+              </div>
+              <input id="p2-return" type="range" min="1.5" max="7.5" step="0.1" value="4.5" />
+              <div class="sub-readout">
+                <span>Choix annuel obligatoire</span>
+                <span>Dévolution 5 × 20 % (12 ans)</span>
+              </div>
+            </div>
+
+            <div class="control">
+              <div class="control-top">
+                <strong>9. Répartition à 100 % des marges libérées</strong>
+                <span class="val" id="margin-sum-val">100 %</span>
+              </div>
+              <div class="split-row">
+                <div>
+                  <div class="sub-readout"><span>Fiscalité</span><span id="m-tax-val">40%</span></div>
+                  <input id="m-tax" type="range" min="0" max="100" step="5" value="40" />
+                </div>
+                <div>
+                  <div class="sub-readout"><span>FSC div.</span><span id="m-fsc-val">35%</span></div>
+                  <input id="m-fsc" type="range" min="0" max="100" step="5" value="35" />
+                </div>
+                <div>
+                  <div class="sub-readout"><span>Dette</span><span id="m-debt-val">25%</span></div>
+                  <input id="m-debt" type="range" min="0" max="100" step="5" value="25" />
+                </div>
+              </div>
+            </div>
+
+            <div id="contradictor-panel" class="contradictor-box">
+              <strong>Dérogations actives (Mode Contradicteur)</strong>
+              <label><input type="checkbox" id="derog-div" /> Forcer un dividende citoyen FSC fixe malgré absorption DET/SSU</label>
+              <label><input type="checkbox" id="derog-fsc-cap" /> Lever le plafond anti-surchauffe / liquidité du FSC</label>
+              <label><input type="checkbox" id="derog-freeze-cnsd" /> Geler la dégressivité CNSD malgré seuil dette/PIB franchi</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Importer &amp; rejouer une config (100 % local, sans serveur)</h3>
+            <p class="muted">Les champs <code class="inline">outputs</code> éventuellement présents dans un JSON externe sont <strong>ignorés</strong> ; tout est recalculé et borné par le moteur.</p>
+            <div class="actions-row" style="margin-bottom:8px;">
+              <label class="btn" for="file-import" style="margin:0;">Importer un fichier .json</label>
+              <input id="file-import" type="file" accept="application/json,.json" style="display:none;" />
+              <button class="btn" id="btn-apply-paste" type="button">Appliquer le JSON collé</button>
+              <button class="btn" id="btn-copy-url" type="button">Copier le lien #cfg</button>
+            </div>
+            <textarea id="import-paste" class="import-area" placeholder='Colle ici un JSON de configuration (ex. {"band":"severe","mode":"contradictor","state":{"fluxShock":-20,"reindPts":18}})'></textarea>
+            <div id="import-audit" class="audit-log"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Sorties synthétiques (trajectoire &amp; tension)</h2>
+            <div class="kpis">
+              <div class="kpi">
+                <div class="lbl">Dette induite (dérogations)</div>
+                <div class="num ok" id="kpi-debt">0,0 Md€</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl">Dividende citoyen FSC (résiduel)</div>
+                <div class="num" id="kpi-div">18,4 Md€</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl">Extinction CNSD (conditionnelle)</div>
+                <div class="num" id="kpi-cnsd">2044</div>
+              </div>
+            </div>
+
+            <div class="bars">
+              <div class="bar-row">
+                <span>Couverture DET</span>
+                <div class="bar-track"><div class="bar-fill" id="bar-det" style="width:85%"></div></div>
+                <span id="bar-det-val" class="val">85%</span>
+              </div>
+              <div class="bar-row">
+                <span>Liquidité FSC</span>
+                <div class="bar-track"><div class="bar-fill" id="bar-fsc" style="width:72%"></div></div>
+                <span id="bar-fsc-val" class="val">72%</span>
+              </div>
+              <div class="bar-row">
+                <span>Marge fiscale</span>
+                <div class="bar-track"><div class="bar-fill" id="bar-tax" style="width:40%"></div></div>
+                <span id="bar-tax-val" class="val">40%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Chronologie par phases (2028–2052)</h3>
+            <table class="timeline-table">
+              <thead>
+                <tr>
+                  <th>Phase / Jalons</th>
+                  <th>CNSD</th>
+                  <th>FSRE</th>
+                  <th>Reliquat FSC</th>
+                  <th>Baisse fiscale</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Fiche de reproductibilité (anti-cherry-picking)</h3>
+            <div id="receipt-preview" class="receipt-box"></div>
+            <div class="actions-row">
+              <button class="btn primary" id="btn-print" type="button">Imprimer la fiche (@media print)</button>
+              <button class="btn" id="btn-copy" type="button">Copier le résumé</button>
+              <button class="btn" id="btn-json" type="button">Télécharger JSON</button>
+            </div>
+            <div class="public-mention">
+              <strong>Usage public &amp; charge de la preuve :</strong> toute citation, capture d’écran ou vidéo s’appuyant sur ce simulateur devrait être accompagnée de cette fiche (mode, curseurs, plages d’évitement/cycle, garde-fous, provenance et code de configuration). À défaut, le résultat n’est pas vérifiable en l’état.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : HYPOTHÈSES -->
+    <section id="tab-hypotheses" class="tab-panel">
+      <div class="card">
+        <h2>Plages de réaction calibrées (assiette des flux)</h2>
+        <p class="muted">Choisis la plage appliquée au couplage borné de l’assiette des flux. Aucun précédent historique français n’étant identique à cette échelle, ces plages servent d’audit transparent.</p>
+        <div class="seg" role="group" aria-label="Plage de réaction">
+          <button type="button" data-band="prudent">Prudente</button>
+          <button type="button" data-band="central" class="active">Centrale</button>
+          <button type="button" data-band="severe">Sévère (contradicteur)</button>
+        </div>
+        <table class="timeline-table" style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>Canal de réaction</th>
+              <th>Prudente</th>
+              <th>Centrale</th>
+              <th>Sévère</th>
+              <th>Active</th>
+            </tr>
+          </thead>
+          <tbody id="band-table"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Version &amp; traçabilité</h3>
+        <ul class="muted">
+          <li><strong>Référentiel prioritaire :</strong> <em>Les sales mômes de la République</em> — V Ultime + arbitrages retraite co-conçus.</li>
+          <li><strong>Règle de synchronisation :</strong> en cas d’écart entre un module micro et le moteur global, le contrat de garde-fous et la cascade <code class="inline">DET → SSU → FSC</code> priment.</li>
+          <li><strong>Verrou d’import :</strong> les sorties externes sont ignorées ; toute config importée est re-bornée et marquée comme telle.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : RÈGLES -->
+    <section id="tab-rules" class="tab-panel">
+      <div class="card">
+        <h2>Règles appliquées par le moteur</h2>
+        <ol class="muted">
+          <li><strong>Immuabilité &amp; séparation des tuyaux :</strong> cristallisation 1er juillet 2028, réversions 54 %, 2e pilier obligatoire à choix annuel, 3e pilier facultatif, dévolution en 5 tranches de 20 %.</li>
+          <li><strong>Cascade &amp; somme nulle :</strong> la DET et le sas 10–15 ans passent avant le reliquat FSC ; la répartition des marges libérées est normalisée à 100 %.</li>
+          <li><strong>Clause anti-surchauffe FSC :</strong> si la demande induite par la réindustrialisation dépasse le plafond de capacité/liquidité, l’injection est plafonnée (sauf dérogation explicite en Mode Contradicteur).</li>
+          <li><strong>Conditionnalité calendaire :</strong> 7–8 mois de préparation + 6 mois de marche à blanc ; la CNSD s’éteint selon le ratio dette/PIB, l’attaque frontale (repère 14 Md€/an) et les chocs.</li>
+          <li><strong>Traçabilité &amp; anti-falsification :</strong> en Mode Doctrine, la dette induite vaut 0 ; à l’import, les sorties tierces sont rejetées et recalculées.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div id="print-area"></div>
+  </div>
+
+  <script>
+    const BANDS = {
+      prudent: { label: "Prudente", avoid: 0.20, cycle: 0.28, reind: 0.15 },
+      central: { label: "Centrale", avoid: 0.45, cycle: 0.58, reind: 0.35 },
+      severe:  { label: "Sévère",   avoid: 0.78, cycle: 1.00, reind: 0.60 }
+    };
+
+    const BOUNDS = {
+      fluxShock:  [-35, 15, 0.5, 0],
+      reindPts:   [0, 20, 1, 14],
+      debtAttack: [0, 22, 0.5, 14],
+      cycleShock: [-1, 3, 0.1, 0],
+      sasOption:  [0, 100, 5, 50],
+      p3Recycle:  [0, 60, 5, 25],
+      fsreCap:    [2032, 2042, 1, 2034],
+      p2Return:   [1.5, 7.5, 0.1, 4.5],
+      mTax:       [0, 100, 5, 40],
+      mFsc:       [0, 100, 5, 35],
+      mDebt:      [0, 100, 5, 25]
+    };
+
+    const state = {
+      mode: "doctrine",
+      band: "central",
+      fluxShock: 0,
+      reindPts: 14,
+      debtAttack: 14,
+      cycleShock: 0,
+      sasOption: 50,
+      p3Recycle: 25,
+      fsreCap: 2034,
+      p2Return: 4.5,
+      mTax: 40,
+      mFsc: 35,
+      mDebt: 25,
+      derogDiv: false,
+      derogFscCap: false,
+      derogFreezeCnsd: false,
+      origin: "local-default",
+      importedLabel: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function clampStep(val, min, max, step, isInt = false) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return null;
+      const clamped = Math.min(max, Math.max(min, n));
+      const snapped = Math.round(clamped / step) * step;
+      return isInt ? Math.round(snapped) : Math.round(snapped * 100) / 100;
+    }
+
+    function canonicalStateForHash() {
+      return {
+        mode: state.mode,
+        band: state.band,
+        fluxShock: state.fluxShock,
+        reindPts: state.reindPts,
+        debtAttack: state.debtAttack,
+        cycleShock: state.cycleShock,
+        sasOption: state.sasOption,
+        p3Recycle: state.p3Recycle,
+        fsreCap: state.fsreCap,
+        p2Return: state.p2Return,
+        mTax: state.mTax,
+        mFsc: state.mFsc,
+        mDebt: state.mDebt,
+        derogDiv: state.mode === "contradictor" && state.derogDiv,
+        derogFscCap: state.mode === "contradictor" && state.derogFscCap,
+        derogFreezeCnsd: state.mode === "contradictor" && state.derogFreezeCnsd
+      };
+    }
+
+    function hashConfig(obj) {
+      const str = JSON.stringify(obj);
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "SIM-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+    }
+
+    function normalizeMargins() {
+      const sum = state.mTax + state.mFsc + state.mDebt;
+      if (sum === 0) return { tax: 0.34, fsc: 0.33, debt: 0.33, rawSum: 0 };
+      return { tax: state.mTax / sum, fsc: state.mFsc / sum, debt: state.mDebt / sum, rawSum: sum };
+    }
+
+    function compute() {
+      const b = BANDS[state.band];
+      const margins = normalizeMargins();
+
+      const nonLinearPenalty = state.fluxShock < -15 ? Math.pow(Math.abs(state.fluxShock + 15) / 20, 1.35) * 8 : 0;
+      const avoidDelta = state.fluxShock < 0
+        ? Math.min(28, Math.abs(state.fluxShock) * b.avoid + nonLinearPenalty)
+        : Math.max(-2, -state.fluxShock * 0.12);
+
+      const reindRealization = Math.max(0, Math.min(20,
+        state.reindPts * (1 - Math.max(0, -state.fluxShock) * 0.012 * b.reind)
+      ));
+
+      const cycleEff = Math.max(-1, Math.min(4,
+        state.cycleShock + (state.fluxShock < 0 ? Math.abs(state.fluxShock) * 0.035 * b.cycle : -state.fluxShock * 0.02)
+      ));
+
+      const baseFlux = 24000;
+      const fluxEff = Math.max(12000, baseFlux * (1 + state.fluxShock / 100 - avoidDelta / 100 + reindRealization * 0.008));
+
+      const fscDemand = reindRealization * 2.2 + (state.p3Recycle * 0.25);
+      const stagflationActive = cycleEff > 1.8;
+      const fscCap = stagflationActive ? 34 : 46;
+      const fscOverheat = fscDemand > fscCap;
+      const fscEffective = (fscOverheat && !state.derogFscCap) ? fscCap : fscDemand;
+      const fscLiquidity = Math.max(15, Math.min(98, 92 - (fscEffective - 25) * 1.15 - (stagflationActive ? 14 : 0)));
+
+      const velocityBonus = (state.debtAttack - 14) * 0.22 + (reindRealization - 14) * 0.12;
+      const shockDelay = Math.max(0, -state.fluxShock) * 0.14 + Math.max(0, cycleEff) * 1.8;
+      let cnsdYear = Math.round(2044 - velocityBonus + shockDelay);
+      cnsdYear = Math.max(2040, Math.min(2056, cnsdYear));
+      if (state.mode === "contradictor" && state.derogFreezeCnsd) cnsdYear = 2054;
+
+      const sasLoad = 0.45 + (state.sasOption / 100) * 0.45 + Math.max(0, cycleEff) * 0.06;
+      const detCoverage = Math.max(35, Math.min(100, Math.round(100 - Math.max(0, sasLoad - 0.72) * 85 - Math.max(0, -state.fluxShock) * 0.8)));
+      const rawResidue = Math.max(0, (fluxEff - 24000) * 0.002 + (2050 - state.fsreCap) * 2.1 - (state.sasOption * 0.12) - Math.max(0, cycleEff) * 5);
+      let fscDividend = Math.max(0, rawResidue * margins.fsc);
+
+      let inducedDebt = 0;
+      if (state.mode === "contradictor") {
+        if (state.derogDiv && detCoverage < 92) {
+          inducedDebt += (92 - detCoverage) * 0.65;
+          fscDividend = Math.max(fscDividend, 16.0);
+        }
+        if (state.derogFscCap && fscOverheat) inducedDebt += (fscDemand - fscCap) * 0.9;
+        if (state.derogFreezeCnsd) inducedDebt += 12.5;
+      }
+
+      const taxMargin = Math.round(margins.tax * 100 * (cnsdYear <= 2046 ? 1 : 0.65));
+
+      return {
+        avoidDelta, reindRealization, cycleEff, fluxEff, fscDemand, fscCap,
+        fscOverheat, fscLiquidity, stagflationActive, cnsdYear, detCoverage,
+        fscDividend, taxMargin, inducedDebt, margins
+      };
+    }
+
+    function syncControlsFromState() {
+      $("flux-shock").value = state.fluxShock;
+      $("reind-pts").value = state.reindPts;
+      $("debt-attack").value = state.debtAttack;
+      $("cycle-shock").value = state.cycleShock;
+      $("sas-option").value = state.sasOption;
+      $("p3-recycle").value = state.p3Recycle;
+      $("fsre-cap").value = state.fsreCap;
+      $("p2-return").value = state.p2Return;
+      $("m-tax").value = state.mTax;
+      $("m-fsc").value = state.mFsc;
+      $("m-debt").value = state.mDebt;
+
+      const isDoc = state.mode === "doctrine";
+      $("btn-doctrine").className = isDoc ? "btn active-doctrine" : "btn";
+      $("btn-contradictor").className = !isDoc ? "btn active-contradictor" : "btn";
+      $("contradictor-panel").classList.toggle("visible", !isDoc);
+
+      $("derog-div").checked = !isDoc && state.derogDiv;
+      $("derog-fsc-cap").checked = !isDoc && state.derogFscCap;
+      $("derog-freeze-cnsd").checked = !isDoc && state.derogFreezeCnsd;
+
+      document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b.dataset.band === state.band));
+    }
+
+    function importConfigObject(raw, sourceLabel) {
+      const notes = [];
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        $("import-audit").textContent = "Erreur : JSON invalide (objet attendu).";
+        return;
+      }
+
+      if ("outputs" in raw) {
+        notes.push("Champ 'outputs' externe ignoré (recalcul obligatoire par le moteur).");
+      }
+
+      const srcState = (raw.state && typeof raw.state === "object") ? raw.state : raw;
+
+      if (raw.band && BANDS[raw.band]) {
+        state.band = raw.band;
+      } else if ("band" in raw) {
+        notes.push("Plage inconnue ignorée.");
+      }
+
+      const modeCandidate = raw.mode || srcState.mode;
+      if (modeCandidate === "doctrine" || modeCandidate === "contradictor") {
+        state.mode = modeCandidate;
+      }
+
+      const intKeys = new Set(["reindPts", "sasOption", "p3Recycle", "fsreCap", "mTax", "mFsc", "mDebt"]);
+      Object.entries(BOUNDS).forEach(([key, [min, max, step, def]]) => {
+        if (key in srcState) {
+          const v = clampStep(srcState[key], min, max, step, intKeys.has(key));
+          if (v === null) {
+            notes.push(`${key} invalide -> défaut (${def}).`);
+            state[key] = def;
+          } else {
+            if (Number(srcState[key]) !== v) notes.push(`${key} borné/arrondi à ${v}.`);
+            state[key] = v;
+          }
+        }
+      });
+
+      if (state.mode === "contradictor") {
+        state.derogDiv = Boolean(srcState.derogDiv);
+        state.derogFscCap = Boolean(srcState.derogFscCap);
+        state.derogFreezeCnsd = Boolean(srcState.derogFreezeCnsd);
+      } else {
+        state.derogDiv = state.derogFscCap = state.derogFreezeCnsd = false;
+      }
+
+      state.origin = "external-import";
+      state.importedLabel = `${sourceLabel} (${new Date().toLocaleString("fr-FR")})`;
+      $("provenance-bar").classList.add("visible");
+      $("provenance-text").textContent = `${state.importedLabel} — sorties recalculées localement, empreinte régénérée.`;
+      $("import-audit").textContent = notes.length ? notes.join("\n") : "Import validé sans correction de borne.";
+
+      syncControlsFromState();
+      render();
+    }
+
+    function render() {
+      const r = compute();
+      const jobsEst = Math.round(state.reindPts * 9000);
+
+      $("flux-shock-val").textContent = `${state.fluxShock >= 0 ? "+" : ""}${state.fluxShock.toFixed(1)} %`;
+      $("flux-eff-txt").textContent = `Assiette effective : ${Math.round(r.fluxEff).toLocaleString("fr-FR")} Md€`;
+      $("avoid-eff-txt").textContent = `Évitement induit : ${r.avoidDelta >= 0 ? "+" : ""}${r.avoidDelta.toFixed(1)} pt`;
+
+      $("reind-pts-val").textContent = `${state.reindPts} pts`;
+      $("reind-jobs-txt").textContent = `Emplois/cotisants (indic.) : ~${jobsEst.toLocaleString("fr-FR")}`;
+      $("reind-fsc-txt").textContent = r.fscOverheat ? "Demande FSC : > plafond" : "Demande FSC : dans l’épure";
+
+      $("debt-attack-val").textContent = `${state.debtAttack.toFixed(1)} Md€/an`;
+      $("velocity-txt").textContent = state.debtAttack >= 14 ? "Clause vélocité : active" : "Clause vélocité : ralentie";
+
+      $("cycle-shock-val").textContent = `${state.cycleShock >= 0 ? "+" : ""}${state.cycleShock.toFixed(1)}`;
+      $("cycle-eff-txt").textContent = `Cycle effectif : ${r.cycleEff >= 0 ? "+" : ""}${r.cycleEff.toFixed(2)}`;
+      $("stag-txt").textContent = r.stagflationActive ? "Anti-stagflation : ACTIF" : "Anti-stagflation : veille";
+
+      $("sas-option-val").textContent = `${state.sasOption} %`;
+      $("sas-load-txt").textContent = state.sasOption > 70 ? "Charge sas : élevée" : "Charge sas : équilibrée";
+
+      $("p3-recycle-val").textContent = `${state.p3Recycle} %`;
+      $("fsre-cap-val").textContent = `${state.fsreCap}`;
+      $("fsre-status-txt").textContent = `Fin dotation visée : ${state.fsreCap}`;
+      $("p2-return-val").textContent = `${state.p2Return.toFixed(1)} %`;
+
+      $("m-tax-val").textContent = `${state.mTax}%`;
+      $("m-fsc-val").textContent = `${state.mFsc}%`;
+      $("m-debt-val").textContent = `${state.mDebt}%`;
+      $("margin-sum-val").textContent = `Normalisé 100% (brut ${r.margins.rawSum}%)`;
+
+      const fscPill = $("gr-fsc");
+      if (r.fscOverheat && state.mode === "contradictor" && state.derogFscCap) {
+        fscPill.className = "pill bad"; fscPill.textContent = "SURCHAUFFE";
+      } else if (r.fscOverheat) {
+        fscPill.className = "pill warn"; fscPill.textContent = "PLAFONNÉ";
+      } else {
+        fscPill.className = "pill ok"; fscPill.textContent = "SAIN";
+      }
+      $("gr-fsc-txt").textContent = r.fscOverheat
+        ? "Plafond liquidité FSC sollicité (report / cofinancement)."
+        : "Capacité FR/UE et coussin de liquidité sous contrôle.";
+
+      $("cnsd-year-inline").textContent = r.cnsdYear;
+      $("kpi-cnsd").textContent = r.cnsdYear;
+
+      const debtPill = $("gr-debt");
+      const kpiDebt = $("kpi-debt");
+      kpiDebt.textContent = `${r.inducedDebt.toFixed(1)} Md€`;
+      if (r.inducedDebt > 0.05) {
+        debtPill.className = "pill bad"; debtPill.textContent = `+${r.inducedDebt.toFixed(1)} Md€`;
+        kpiDebt.className = "num bad";
+        $("gr-debt-txt").textContent = "Dérogation active en Mode Contradicteur.";
+      } else {
+        debtPill.className = "pill ok"; debtPill.textContent = "0,0 Md€";
+        kpiDebt.className = "num ok";
+        $("gr-debt-txt").textContent = state.mode === "doctrine" ? "Aucune dérogation active en Doctrine." : "Contradicteur sans dérogation.";
+      }
+
+      $("kpi-div").textContent = `${r.fscDividend.toFixed(1)} Md€`;
+      $("bar-det").style.width = `${r.detCoverage}%`; $("bar-det-val").textContent = `${r.detCoverage}%`;
+      $("bar-fsc").style.width = `${Math.round(r.fscLiquidity)}%`; $("bar-fsc-val").textContent = `${Math.round(r.fscLiquidity)}%`;
+      $("bar-tax").style.width = `${r.taxMargin}%`; $("bar-tax-val").textContent = `${r.taxMargin}%`;
+
+      const rows = [
+        { label: "2028–2033 (Amorçage)", cnsd: "6,0 %", fsre: "Actif", fsc: "Prudent", tax: "0 %" },
+        { label: `${state.fsreCap} (Fin FSRE)`, cnsd: "5,0 %", fsre: "Plafonné", fsc: `${(r.fscDividend * 0.5).toFixed(1)} Md€`, tax: "Palier 1" },
+        { label: `${r.cnsdYear} (Ext. CNSD)`, cnsd: "0,0 %", fsre: "Acquis", fsc: `${r.fscDividend.toFixed(1)} Md€`, tax: `${r.taxMargin} %` },
+        { label: "2052 (Autonomie)", cnsd: state.derogFreezeCnsd ? "Gelé" : "0,0 %", fsre: "Acquis", fsc: `${(r.fscDividend * 1.15).toFixed(1)} Md€`, tax: "Bouclier" }
+      ];
+      $("timeline-body").innerHTML = rows.map(x =>
+        `<tr><td>${x.label}</td><td>${x.cnsd}</td><td>${x.fsre}</td><td>${x.fsc}</td><td>${x.tax}</td></tr>`
+      ).join("");
+
+      const bandRows = [
+        ["Évitement / contournement", "0,20", "0,45", "0,78", BANDS[state.band].avoid.toFixed(2)],
+        ["Récession / cycle exogène", "0,28", "0,58", "1,00", BANDS[state.band].cycle.toFixed(2)],
+        ["Frein / levier réindustrialisation", "0,15", "0,35", "0,60", BANDS[state.band].reind.toFixed(2)]
+      ];
+      $("band-table").innerHTML = bandRows.map(x =>
+        `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td><strong>${x[4]}</strong></td></tr>`
+      ).join("");
+
+      const cfgHash = hashConfig(canonicalStateForHash());
+      const now = new Date().toLocaleString("fr-FR");
+      const receipt = [
+        "SIMULATEUR ARCHITECTURE GLOBALE LES SALLES MÔMES DE LA RÉPUBLIQUE",
+        "Fiche de reproductibilité de simulation (prospective)",
+        `Référentiel : Les sales mômes de la République — V Ultime (+ retraite co-conçue)`,
+        `Moteur     : sim-global v0.2-ultime | Code : ${cfgHash}`,
+        `Provenance : ${state.origin === "external-import" ? "IMPORT EXTERNE — " + state.importedLabel : "SESSION LOCALE"}`,
+        `Horodatage : ${now}`,
+        `Mode       : ${state.mode === "doctrine" ? "DOCTRINE (verrouillé)" : "CONTRADICTEUR (dérogatoire)"}`,
+        `Plage      : ${BANDS[state.band].label}`,
+        "------------------------------------------------------------",
+        `Entrées    : choc flux=${state.fluxShock}% | réind=${state.reindPts} pts | dette=${state.debtAttack} Md€/an | cycle=${state.cycleShock}`,
+        `             sas=${state.sasOption}% | 3e pilier=${state.p3Recycle}% | fin FSRE=${state.fsreCap} | rdt 2e=${state.p2Return}%`,
+        `Réactions  : évitement=+${r.avoidDelta.toFixed(1)} pt | assiette eff.=${Math.round(r.fluxEff)} Md€ | anti-stagflation=${r.stagflationActive ? "OUI" : "NON"}`,
+        `Garde-fous : immuabilité=OK | cascade=OK | anti-surchauffe FSC=${r.fscOverheat ? "SOLLICITÉ" : "OK"}`,
+        `Dérogations: div=${state.derogDiv} | plafond_FSC=${state.derogFscCap} | gel_CNSD=${state.derogFreezeCnsd}`,
+        `Sorties    : dette induite=${r.inducedDebt.toFixed(1)} Md€ | dividende FSC=${r.fscDividend.toFixed(1)} Md€ | ext. CNSD=${r.cnsdYear}`
+      ].join("\n");
+
+      $("receipt-preview").textContent = receipt;
+      $("print-area").textContent = receipt;
+    }
+
+    function bindRange(id, key, parse = parseFloat) {
+      $(id).addEventListener("input", (e) => {
+        state[key] = parse(e.target.value);
+        state.origin = "local-edited";
+        $("provenance-bar").classList.remove("visible");
+        render();
+      });
+    }
+    bindRange("flux-shock", "fluxShock");
+    bindRange("reind-pts", "reindPts", (v) => parseInt(v, 10));
+    bindRange("debt-attack", "debtAttack");
+    bindRange("cycle-shock", "cycleShock");
+    bindRange("sas-option", "sasOption", (v) => parseInt(v, 10));
+    bindRange("p3-recycle", "p3Recycle", (v) => parseInt(v, 10));
+    bindRange("fsre-cap", "fsreCap", (v) => parseInt(v, 10));
+    bindRange("p2-return", "p2Return");
+    bindRange("m-tax", "mTax", (v) => parseInt(v, 10));
+    bindRange("m-fsc", "mFsc", (v) => parseInt(v, 10));
+    bindRange("m-debt", "mDebt", (v) => parseInt(v, 10));
+
+    ["derog-div", "derog-fsc-cap", "derog-freeze-cnsd"].forEach((id) => {
+      const map = { "derog-div": "derogDiv", "derog-fsc-cap": "derogFscCap", "derog-freeze-cnsd": "derogFreezeCnsd" };
+      $(id).addEventListener("change", (e) => { state[map[id]] = e.target.checked; render(); });
+    });
+
+    function setMode(mode) {
+      state.mode = mode;
+      if (mode === "doctrine") state.derogDiv = state.derogFscCap = state.derogFreezeCnsd = false;
+      syncControlsFromState();
+      render();
+    }
+    $("btn-doctrine").addEventListener("click", () => setMode("doctrine"));
+    $("btn-contradictor").addEventListener("click", () => setMode("contradictor"));
+
+    $("btn-reset").addEventListener("click", () => {
+      Object.assign(state, {
+        mode: "doctrine", band: "central", fluxShock: 0, reindPts: 14, debtAttack: 14,
+        cycleShock: 0, sasOption: 50, p3Recycle: 25, fsreCap: 2034, p2Return: 4.5,
+        mTax: 40, mFsc: 35, mDebt: 25, derogDiv: false, derogFscCap: false, derogFreezeCnsd: false,
+        origin: "local-default", importedLabel: ""
+      });
+      $("provenance-bar").classList.remove("visible");
+      $("import-audit").textContent = "";
+      history.replaceState(null, "", location.pathname + location.search);
+      syncControlsFromState();
+      render();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".seg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.band = btn.dataset.band;
+        syncControlsFromState();
+        render();
+      });
+    });
+
+    $("file-import").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        $("import-paste").value = text;
+        importConfigObject(JSON.parse(text), `fichier ${file.name}`);
+      } catch {
+        $("import-audit").textContent = "Erreur : impossible de lire ou parser le fichier JSON.";
+      }
+      e.target.value = "";
+    });
+
+    $("btn-apply-paste").addEventListener("click", () => {
+      try {
+        const raw = JSON.parse($("import-paste").value);
+        importConfigObject(raw, "JSON collé");
+      } catch {
+        $("import-audit").textContent = "Erreur : JSON mal formé.";
+      }
+    });
+
+    $("btn-copy-url").addEventListener("click", async () => {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        mode: state.mode, band: state.band, state: canonicalStateForHash()
+      }))));
+      const url = `${location.origin}${location.pathname}#cfg=${payload}`;
+      await navigator.clipboard.writeText(url);
+      $("btn-copy-url").textContent = "Lien copié !";
+      setTimeout(() => ($("btn-copy-url").textContent = "Copier le lien #cfg"), 1500);
+    });
+
+    $("btn-print").addEventListener("click", () => window.print());
+    $("btn-copy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("receipt-preview").textContent);
+      $("btn-copy").textContent = "Copié !";
+      setTimeout(() => ($("btn-copy").textContent = "Copier le résumé"), 1500);
+    });
+    $("btn-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({
+        title: "Simulateur architecture globale les salles mômes de la République",
+        version: "sim-global v0.2-ultime",
+        origin: state.origin,
+        code: hashConfig(canonicalStateForHash()),
+        mode: state.mode,
+        band: state.band,
+        state: canonicalStateForHash()
+      }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "simulation-architecture-globale.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Chargement éventuel depuis #cfg=...
+    if (location.hash && location.hash.startsWith("#cfg=")) {
+      try {
+        const decoded = decodeURIComponent(escape(atob(location.hash.slice(5))));
+        importConfigObject(JSON.parse(decoded), "lien URL #cfg");
+      } catch {
+        $("import-audit").textContent = "Lien #cfg ignoré (format invalide).";
+        render();
+      }
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
