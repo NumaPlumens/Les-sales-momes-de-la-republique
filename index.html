@@ -3,108 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Résilience de la France — Architecture systémique &amp; Simulateurs (Modèle 2028)</title>
-  <meta name="description" content="Suite prospective de simulateurs autonomes (exécution locale, sans serveur ni base de données) alignée sur le manuscrit Partie II & Annexe D." />
+  <title>Résilience de la France — Architecture systémique & Simulateurs (Modèle 2028)</title>
+  <meta name="description" content="Portail interactif et simulateurs du modèle Résilience de la France : projection prospective issue du manuscrit Les sales mômes de la République (V Ultime) — simulateur d'architecture globale, bulletin de paie, pouvoir d'achat, droits sociaux, retraite, impôts, entreprises, communes et trajectoire 2028-2068." />
   <style>
     :root {
-      --navy: #0f2942; --navy-soft: #eef3f8; --gold: #c9a227; --gold-soft: #fbf6e3;
-      --emerald: #047857; --emerald-soft: #ecfdf5; --slate-900: #0f172a;
-      --slate-600: #475569; --slate-200: #e2e8f0; --bg: #f6f7f9; --radius: 14px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --navy-deep: #091c2e;
+      --navy: #0f2942;
+      --navy-2: #163a5f;
+      --navy-soft: #eef3f8;
+      --gold: #c9a227;
+      --gold-light: #f6df89;
+      --gold-soft: #fbf6e3;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --red: #b91c1c;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--slate-900); line-height: 1.5; }
-    .hero { background: linear-gradient(135deg, var(--navy) 0%, #1b446e 100%); color: #fff; border-bottom: 4px solid var(--gold); padding: 36px 20px; }
-    .hero-inner { max-width: 1180px; margin: 0 auto; }
-    .hero-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #f6df89; background: rgba(201,162,39,0.18); border: 1px solid rgba(201,162,39,0.45); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
-    .hero p { margin: 0 0 18px; color: #dbeafe; max-width: 780px; }
+
+    /* HERO THÉÂTRAL (Acte I + II) */
+    .stage {
+      background: radial-gradient(circle at 50% 0%, #1b446e 0%, var(--navy) 48%, var(--navy-deep) 100%);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      padding: 44px 20px 56px;
+    }
+    .stage-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--gold-light); background: rgba(201,162,39,0.14); border: 1px solid rgba(201,162,39,0.45);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+    .subtitle { margin: 12px auto 28px; color: #cbd5e1; max-width: 680px; font-size: clamp(0.95rem, 2vw, 1.12rem); }
+
+    /* CONSOLE INTERACTIVE */
+    .console {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 26px 24px 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      text-align: left;
+    }
+    .console-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .console-q { font-size: 1.05rem; font-weight: 700; color: #f1f5f9; }
+    .console-q span { display: block; font-size: 0.78rem; font-weight: 400; color: #94a3b8; margin-top: 2px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: #e2e8f0;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .preset-btn.active { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+
+    .input-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
+    @media (max-width: 720px) { .input-grid { grid-template-columns: 1fr; } }
+
+    .money-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9,28,46,0.75); border: 2px solid rgba(201,162,39,0.5);
+      border-radius: 14px; padding: 12px 18px;
+    }
+    .money-box input[type="number"] {
+      background: transparent; border: 0; color: #fff; font-family: var(--mono);
+      font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; width: 100%; outline: none;
+    }
+    .money-unit { font-size: 0.9rem; font-weight: 700; color: var(--gold-light); white-space: nowrap; margin-left: 10px; }
+
+    .slider-wrap label { display: flex; justify-content: space-between; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .slider-wrap input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; height: 6px; }
+    .div-toggle {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+      font-size: 0.78rem; color: #cbd5e1; cursor: pointer; user-select: none;
+    }
+    .div-toggle input { accent-color: var(--emerald-bright); width: 15px; height: 15px; cursor: pointer; }
+
+    /* ODOMÈTRE DE RÉSULTATS */
+    .counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .counters { grid-template-columns: 1fr; } }
+    .counter-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .counter-card.total {
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(4,120,87,0.25));
+      border-color: rgba(16,185,129,0.55);
+    }
+    .c-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; font-weight: 700; margin-bottom: 4px; }
+    .counter-card.total .c-label { color: #a7f3d0; }
+    .c-val { font-family: var(--mono); font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 800; color: #fff; line-height: 1.1; }
+    .counter-card.total .c-val { color: #6ee7b7; }
+    .c-sub { font-size: 0.74rem; color: #94a3b8; margin-top: 5px; }
+    .counter-card.total .c-sub { color: #d1fae5; }
+
+    /* BARRE COMPARATIVE */
+    .bar-block { margin-bottom: 18px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: #cbd5e1; margin-bottom: 6px; }
+    .bar-track { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.1); }
+    .seg-now { background: #64748b; transition: width 0.35s ease; }
+    .seg-pa { background: #10b981; transition: width 0.35s ease; }
+    .seg-div { background: #c9a227; transition: width 0.35s ease; }
+
+    .console-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .caveat { font-size: 0.74rem; color: #94a3b8; max-width: 560px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
-    .btn-primary { background: var(--gold); color: var(--navy); }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
-    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
-    .section-head { margin: 0 0 14px; }
-    .section-head h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.35rem; }
-    .section-head p { margin: 0; color: var(--slate-600); font-size: 0.94rem; }
-    .grid-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-top: 18px; }
-    .module-card { display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid var(--slate-200); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 18px; text-decoration: none; color: inherit; box-shadow: 0 4px 16px rgba(15,41,66,0.05); }
-    .module-card.global { border-top-color: var(--gold); background: linear-gradient(180deg, #fffdf6 0%, #ffffff 100%); }
-    .module-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-600); margin-bottom: 6px; }
-    .module-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.05rem; }
-    .module-card p { margin: 0 0 14px; color: var(--slate-600); font-size: 0.88rem; }
-    .module-cta { font-weight: 700; color: var(--navy); font-size: 0.88rem; }
-    .notice { margin-top: 24px; background: var(--gold-soft); border-left: 4px solid var(--gold); padding: 14px 16px; border-radius: 10px; font-size: 0.88rem; color: #5c4505; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold); color: var(--navy-deep); font-weight: 800; font-size: 0.85rem;
+      padding: 10px 18px; border-radius: 10px; text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-gold:hover { background: #dfb736; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.3);
+      font-weight: 700; font-size: 0.85rem; padding: 10px 16px; border-radius: 10px; text-decoration: none;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+    /* ACTE III — GRILLE DES SIMULATEURS */
+    .container { max-width: 1180px; margin: 0 auto; padding: 40px 18px 64px; }
+    .section-head { margin-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .section-head h2 { margin: 0; font-size: 1.5rem; color: var(--navy); font-weight: 800; }
+    .section-head p { margin: 4px 0 0; color: var(--slate-500); font-size: 0.9rem; }
+    .notice {
+      background: var(--gold-soft); border: 1px solid #ead58c; border-left: 4px solid var(--gold);
+      border-radius: 12px; padding: 13px 16px; margin-bottom: 22px; font-size: 0.86rem; color: #4d3904;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+    .tile {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--slate-200); border-top: 4px solid var(--navy);
+      border-radius: 14px; padding: 18px; text-decoration: none; color: inherit;
+      box-shadow: 0 4px 16px rgba(15,41,66,0.05); transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tile:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .tile.featured { border-top-color: var(--gold); background: linear-gradient(180deg, #fffdf6 0%, #fff 45%); }
+    .tile.global-featured {
+      grid-column: 1 / -1;
+      border-top-color: var(--gold);
+      background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%);
+      color: #fff;
+      border-color: rgba(201,162,39,0.45);
+    }
+    .tile.global-featured h3 { color: #fff; font-size: 1.25rem; }
+    .tile.global-featured p { color: #cbd5e1; max-width: 820px; }
+    .tile.global-featured .num { color: var(--gold-light); }
+    .tile.global-featured .cta { color: var(--gold-light); }
+    .num { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); }
+    .tile h3 { margin: 6px 0; font-size: 1.05rem; color: var(--navy); }
+    .tile p { margin: 0 0 14px; font-size: 0.84rem; color: var(--slate-500); }
+    .cta { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); }
+
+    /* ENCART LIVRE */
+    .book-card {
+      margin-top: 34px; background: var(--navy); color: #fff; border-radius: 16px;
+      padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      border-left: 5px solid var(--gold);
+    }
+    .book-card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+    .book-card p { margin: 0; color: #cbd5e1; font-size: 0.88rem; max-width: 620px; }
+
+    footer {
+      max-width: 1180px; margin: 0 auto; padding: 18px; border-top: 1px solid var(--slate-200);
+      font-size: 0.8rem; color: var(--slate-500); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">Simulation prospective • Modèle 2028</div>
-      <h1>Résilience de la France — Architecture systémique &amp; Simulateurs</h1>
-      <p>Modules autonomes (exécution 100 % locale, sans serveur, base de données ni enregistrement des saisies) formant une architecture budgétairement interdépendante.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="crash-test-bulletin-paie-2028.html">Auditer ma fiche de paie →</a>
-        <a class="btn btn-ghost" href="#modules">Explorer les modules ↓</a>
+
+  <!-- ACTE I & II : SCÉNOGRAPHIE INTERACTIVE -->
+  <section class="stage">
+    <div class="stage-inner">
+      <div class="badge">Projection prospective • Manuscrit V Ultime</div>
+      <h1>Résilience de la France</h1>
+      <p class="subtitle">Combien rentre sur votre compte chaque mois aujourd’hui — et que change le modèle 2028 sur votre pouvoir d’achat réel ? Testez en direct avant d’auditer l’architecture globale et les 8 simulateurs complets.</p>
+
+      <div class="console">
+        <div class="console-top">
+          <div class="console-q">
+            Votre salaire net mensuel
+            <span>Choisissez un profil repère ou ajustez le montant librement</span>
+          </div>
+          <div class="presets">
+            <button class="preset-btn" data-net="1380" type="button">SMIC • 1 380 € net</button>
+            <button class="preset-btn active" data-net="1990" type="button">Médian • 1 990 € net</button>
+            <button class="preset-btn" data-net="3250" type="button">Cadre • 3 250 € net</button>
+          </div>
+        </div>
+
+        <div class="input-grid">
+          <div class="money-box">
+            <input type="number" id="inpNet" min="1000" max="6500" step="10" value="1990" aria-label="Salaire net mensuel" />
+            <span class="money-unit">€ net / mois</span>
+          </div>
+          <div class="slider-wrap">
+            <label for="rngNet">
+              <span>Ajustement fin (1 000 € → 6 500 € net)</span>
+              <span id="lblBrutEst">Brut estimé équivalent : ~2 750 €</span>
+            </label>
+            <input type="range" id="rngNet" min="1000" max="6500" step="10" value="1990" />
+            <label class="div-toggle">
+              <input type="checkbox" id="chkDiv" />
+              <span>Inclure le dividende citoyen FSC estimé (~29 €/m en 2028)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Odomètre animé -->
+        <div class="counters">
+          <div class="counter-card">
+            <div class="c-label">Net versé (Modèle 2028)</div>
+            <div class="c-val" id="cntNet">—</div>
+            <div class="c-sub" id="subNet">Après IR lissé, CSG &amp; CNSD</div>
+          </div>
+          <div class="counter-card">
+            <div class="c-label">Gains directs caddie &amp; énergie</div>
+            <div class="c-val" id="cntGains">—</div>
+            <div class="c-sub">TVA 0 %, énergie −25 %, santé 100 %</div>
+          </div>
+          <div class="counter-card total">
+            <div class="c-label">Gain net pouvoir d’achat réel</div>
+            <div class="c-val" id="cntDiff">—</div>
+            <div class="c-sub" id="subDiff">Soit — / an estimé</div>
+          </div>
+        </div>
+
+        <!-- Barre visuelle -->
+        <div class="bar-block">
+          <div class="bar-head">
+            <span>Décomposition visuelle du pouvoir d’achat mensuel</span>
+            <span id="barLegend">Base actuelle vs gains projetés</span>
+          </div>
+          <div class="bar-track">
+            <div class="seg-now" id="segNow" style="width:88%"></div>
+            <div class="seg-pa" id="segPa" style="width:12%"></div>
+            <div class="seg-div" id="segDiv" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="console-foot">
+          <div class="caveat">
+            Projection prospective issue du manuscrit <em>Les sales mômes de la République</em> (V Ultime), alignée sur les paramètres de lancement 2028 (célibataire 1 part, palier 2e pilier 56,80 €, taxe flux B2C 1,00 % déduite). Il ne s’agit ni d’une prédiction officielle ni d’un engagement budgétaire.
+          </div>
+          <div class="hero-actions">
+            <a class="btn-ghost" href="simulateur-global.html">Simulateur global →</a>
+            <a class="btn-ghost" href="crash-test-bulletin-paie-2028.html">Auditer ma fiche de paie →</a>
+            <a class="btn-gold" href="#modules">Explorer les simulateurs ↓</a>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <section id="modules">
-      <div class="section-head">
-        <h2>L’architecture complète en 8 simulateurs, rétrospective &amp; simulateur global</h2>
-        <p>Chaque module tourne en local dans le navigateur. Retrouvez l’outil de couplage prospectif directement à côté des modules dédiés.</p>
+  <!-- ACTE III : PREUVE & SUITE COMPLÈTE -->
+  <main class="container" id="modules">
+    <div class="section-head">
+      <div>
+        <h2>L’architecture complète : simulateur global, 8 modules &amp; rétrospective</h2>
+        <p>Chaque module est autonome, sans dépendance externe, et vérifie un bloc budgétaire précis.</p>
       </div>
+    </div>
 
-      <div class="grid-modules">
-        <a class="module-card" href="crash-test-bulletin-paie-2028.html">
-          <div><div class="module-kicker">Module 01</div><h3>Bulletin de paie</h3><p>Avant / Après réforme, primes hors brut, pouvoir d’achat réel et dividende FSC résiduel.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="caddie.html">
-          <div><div class="module-kicker">Module 02</div><h3>Caddie / Le Vrai Prix</h3><p>TVA modulée (0 / 11 / 25 %), CACSF universelle 7 % (seuil 65 % VA) et tests témoins.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="droits-sociaux.html">
-          <div><div class="module-kicker">Module 03</div><h3>Droits sociaux</h3><p>Statuts unifiés, logement, parentalité, handicap, GIR 1–2 et filets de sécurité.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="retraite.html">
-          <div><div class="module-kicker">Module 04</div><h3>Retraite &amp; Sas 10–15 ans</h3><p>Immuabilité au 01/07/2028, réversions 54 %, pondération w(d), DET → SSU → FSC et 3e pilier.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="impots.html">
-          <div><div class="module-kicker">Module 05</div><h3>Impôts &amp; IFF</h3><p>IR lissé, patrimoine, IFF, taxe foncière supprimée, DMTG et extinction CNSD.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="entreprises.html">
-          <div><div class="module-kicker">Module 06</div><h3>Entreprises</h3><p>IS souverain continu, cascade B2B, bouclier énergétique CIRE et R&amp;D publique.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="communes.html">
-          <div><div class="module-kicker">Module 07</div><h3>Communes &amp; FNBC</h3><p>4 compartiments, clé 60/40 du Bureau Technique et cas réel du Grand Langres.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="trajectoire.html">
-          <div><div class="module-kicker">Module 08</div><h3>Trajectoire 2028–2068</h3><p>Profil quadra, 3 piliers, succession 50/50 et crash-tests macro/sanitaires.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card" href="retrospective-2017-2027.html">
-          <div><div class="module-kicker">Infographie interactive</div><h3>Rétrospective 2017–2027</h3><p>7 courbes synchronisées, lecture animée et activation/annulation des chocs.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-        <a class="module-card global" href="simulateur-global.html">
-          <div><div class="module-kicker">Simulateur global • Prospective</div><h3>Architecture globale (curseurs &amp; cascade)</h3><p>Interdépendances systémiques (CSG, RSMN, IS, flux, DET → SSU → FSC), mode verrouillé et mode contradicteur.</p></div>
-          <span class="module-cta">Ouvrir →</span>
-        </a>
-      </div>
+    <div class="notice">
+      <strong>Note de lecture — projection issue du manuscrit :</strong> les paramètres de cette suite sont des projections prospectives fondées sur le manuscrit <em>Les sales mômes de la République</em> (V Ultime) et ses arbitrages associés. Ils forment un système interdépendant (5 blocs budgétaires étanches, verrou référendaire à 55 %, flux scripturaux verrouillés à 1,00 %) à lire en priorité avec le simulateur global.
+    </div>
 
-      <div class="notice">
-        <strong>Cadre prospectif :</strong> ces outils illustrent la cohérence d’architecture (hypothèses paramétrables, non contractuelles). Garde-fou calendaire : 7 à 8 mois de préparation préalable suivis de 6 mois de marche à blanc.
+    <div class="grid">
+      <a class="tile global-featured" href="simulateur-global.html">
+        <div>
+          <span class="num">Clef de voûte • Banc d’essai auditable</span>
+          <h3>Simulateur architecture globale les salles mômes de la République</h3>
+          <p>Couplages en cascade (DET → SSU → FSC), 5 garde-fous non négociables, réindustrialisation 0–20 points, plages d’évitement/cycle, modes Doctrine / Contradicteur, import JSON sécurisé et fiche de reproductibilité imprimable.</p>
+        </div>
+        <span class="cta">Ouvrir le simulateur global →</span>
+      </a>
+
+      <a class="tile" href="crash-test-bulletin-paie-2028.html"><div><span class="num">Module 01</span><h3>Bulletin de paie</h3><p>Avant / Après réforme, primes hors brut, pouvoir d’achat réel et bonus FSC.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="caddie.html"><div><span class="num">Module 02</span><h3>Caddie / Le Vrai Prix</h3><p>TVA modulée (0 / 11 / 25 %), CACSF universelle 7 % (seuil 65 % VA) et tests témoins.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="droits-sociaux.html"><div><span class="num">Module 03</span><h3>Droits sociaux</h3><p>Statuts unifiés, logement, parentalité, handicap, GIR 1–2 et filets de sécurité.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="retraite.html"><div><span class="num">Module 04</span><h3>Retraite</h3><p>43 annuités, 3 piliers, cristallisation au 1er juil. 2028 et dévolution successorale.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="impots.html"><div><span class="num">Module 05</span><h3>Impôts &amp; IFF</h3><p>IR lissé, patrimoine, IFF, taxe foncière supprimée, DMTG et extinction CNSD.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="entreprises.html"><div><span class="num">Module 06</span><h3>Entreprises</h3><p>IS souverain continu, cascade B2B, bouclier énergétique CIRE et R&amp;D publique.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="communes.html"><div><span class="num">Module 07</span><h3>Communes &amp; FNBC</h3><p>4 compartiments, clé 60/40 du Bureau Technique et cas réel du Grand Langres.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile" href="trajectoire.html"><div><span class="num">Module 08</span><h3>Trajectoire 2028–2068</h3><p>Profil quadra, 3 piliers, succession 50/50 et crash-tests macro/sanitaires.</p></div><span class="cta">Ouvrir →</span></a>
+      <a class="tile featured" href="retrospective-2017-2027.html"><div><span class="num">Infographie interactive</span><h3>Rétrospective 2017–2027</h3><p>7 courbes synchronisées, lecture animée et activation/annulation des chocs.</p></div><span class="cta">Ouvrir →</span></a>
+    </div>
+
+    <div class="book-card">
+      <div>
+        <h3>Lire l’ouvrage de référence : Les sales mômes de la République</h3>
+        <p>Retrouvez l’intégralité des démonstrations, des annexes chiffrées et des garde-fous institutionnels du modèle Résilience de la France derrière le simulateur global et ces 8 modules interactifs.</p>
       </div>
-    </section>
+      <a class="btn-gold" href="https://VOTRE-LIEN-MARCHAND.fr" target="_blank" rel="noopener noreferrer">Commander le livre →</a>
+    </div>
   </main>
+
+  <footer>
+    <span>Projection prospective fondée sur le manuscrit <em>Les sales mômes de la République</em> (V Ultime) — banc d’essai non prédictif.</span>
+    <span>Fichiers HTML autonomes déployables sur GitHub Pages.</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const fmt0 = (v) => Math.round(v).toLocaleString("fr-FR") + " €";
+      const fmtSigned = (v) => (v >= 0 ? "+" : "−") + fmt0(Math.abs(v));
+
+      let animState = { net: 0, gains: 0, diff: 0 };
+
+      function animateValue(id, start, end, formatter) {
+        const node = el(id);
+        const duration = 360;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = start + (end - start) * eased;
+          node.textContent = formatter(cur);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function estimateBrutFromNet(net) {
+        if (net <= 1380) return Math.round(net * (1897 / 1380));
+        if (net <= 1990) return Math.round(1897 + ((net - 1380) / (1990 - 1380)) * (2750 - 1897));
+        if (net <= 3250) return Math.round(2750 + ((net - 1990) / (3250 - 1990)) * (5000 - 2750));
+        return Math.round(5000 + (net - 3250) / 0.62);
+      }
+
+      function estimateGainsDirects(brut) {
+        if (brut <= 1897) return 115;
+        if (brut <= 2750) return Math.round(115 + ((brut - 1897) / (2750 - 1897)) * (165 - 115));
+        if (brut <= 5000) return Math.round(165 + ((brut - 2750) / (5000 - 2750)) * (265 - 165));
+        return Math.min(350, Math.round(265 + (brut - 5000) * 0.02));
+      }
+
+      function compute2028FromNet(netAct, includeDiv) {
+        const brut = estimateBrutFromNet(netAct);
+        const p1Sal = brut * (0.198 / 3);
+        const cssSal = brut * 0.0324;
+        const baseAbat = Math.max(0, brut - 1200);
+        const csgSal = baseAbat * 0.10;
+        const cnsd = baseAbat * 0.06;
+        const p2 = 56.80;
+
+        const netAvantIrM = Math.max(0, brut - p1Sal - cssSal - csgSal - cnsd - p2);
+        const rAn = netAvantIrM * 12;
+        const aIr = Math.max(0, rAn - 12000);
+        const tIr = aIr > 0 ? 0.40 * Math.pow(aIr / (aIr + 74214), 0.60) : 0;
+        const irM = (aIr * tIr) / 12;
+
+        const divM = includeDiv ? 343 / 12 : 0;
+        const netVerse = netAvantIrM - irM + divM;
+        const fluxB2c = netVerse * 0.85 * 0.01;
+        const gainsDirects = estimateGainsDirects(brut);
+        const paReel = netVerse - fluxB2c + gainsDirects;
+        const diff = paReel - netAct;
+        return { brut, netAct, netVerse, gainsDirects, divM, fluxB2c, paReel, diff };
+      }
+
+      function update(net) {
+        net = Math.max(1000, Math.min(6500, Math.round(net || 1990)));
+        el("inpNet").value = net;
+        el("rngNet").value = net;
+        const includeDiv = el("chkDiv").checked;
+        const r = compute2028FromNet(net, includeDiv);
+
+        el("lblBrutEst").textContent = "Brut estimé équivalent : ~" + fmt0(r.brut);
+        el("subDiff").textContent = `Soit ${fmtSigned(r.diff * 12)} / an estimé`;
+        el("subNet").textContent = `Flux B2C 1 % déduit : −${Math.round(r.fluxB2c)} €/m`;
+
+        animateValue("cntNet", animState.net, r.netVerse, fmt0);
+        animateValue("cntGains", animState.gains, r.gainsDirects, (v) => "+" + fmt0(v));
+        animateValue("cntDiff", animState.diff, r.diff, (v) => fmtSigned(v) + "/m");
+
+        animState = { net: r.netVerse, gains: r.gainsDirects, diff: r.diff };
+
+        const total = Math.max(1, r.netAct + Math.max(0, r.diff));
+        const wNow = Math.min(100, (r.netAct / total) * 100);
+        const wDiv = includeDiv ? Math.min(100 - wNow, (r.divM / total) * 100) : 0;
+        const wPa = Math.max(0, 100 - wNow - wDiv);
+
+        el("segNow").style.width = wNow.toFixed(1) + "%";
+        el("segPa").style.width = wPa.toFixed(1) + "%";
+        el("segDiv").style.width = wDiv.toFixed(1) + "%";
+        el("barLegend").textContent = `Base nette actuelle ~${fmt0(r.netAct)} • Modèle 2028 ~${fmt0(r.paReel)}`;
+
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("active", +b.dataset.net === net);
+        });
+      }
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => update(+btn.dataset.net));
+      });
+      el("rngNet").addEventListener("input", () => update(+el("rngNet").value));
+      el("inpNet").addEventListener("change", () => update(+el("inpNet").value));
+      el("chkDiv").addEventListener("change", () => update(+el("rngNet").value));
+
+      update(1990);
+    })();
+  </script>
 </body>
+</html>
+
 </html>
